@@ -15,8 +15,9 @@
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="tree.css">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">跳至正文</a>
@@ -72,183 +73,1095 @@
   <section id="tree">
     <div class="wrap block">
       <div class="section-head">
-        <h2>家族世系<span lang="en">Family tree</span></h2>
-        <div class="switch" role="group" aria-label="世系檢視">
-          <button data-view="branches" aria-pressed="true" aria-controls="branches">六房分支</button>
-          <button data-view="ancestry" aria-pressed="false" aria-controls="ancestry">第一至二十九世</button>
+      <h2>家族世系<span lang="en">Family tree</span></h2>
+      <div class="gen-picker">
+        <button id="prev" aria-label="上一代"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <select id="jump" aria-label="選擇世代">
+          <option value="1" >第 1 世 · 有虔</option><option value="2" >第 2 世 · 瀚</option><option value="3" >第 3 世 · 伯倉</option><option value="4" >第 4 世 · 朝安</option><option value="5" >第 5 世 · 達</option><option value="6" >第 6 世 · 濬</option><option value="7" >第 7 世 · 堯臣</option><option value="8" >第 8 世 · 思聰</option><option value="9" >第 9 世 · 友龍</option><option value="10" >第 10 世 · 真壽</option><option value="11" >第 11 世 · 康惠</option><option value="12" >第 12 世 · 有仁</option><option value="13" >第 13 世 · 宗裕</option><option value="14" >第 14 世 · 彥傑</option><option value="15" >第 15 世 · 綸</option><option value="16" >第 16 世 · 松潤</option><option value="17" >第 17 世 · 景安</option><option value="18" >第 18 世 · 朝爵</option><option value="19" >第 19 世 · 仁表</option><option value="20" >第 20 世 · 儒簡</option><option value="21" >第 21 世 · 胤秀</option><option value="22" >第 22 世 · 孟采</option><option value="23" >第 23 世 · 名客</option><option value="24" >第 24 世 · 達義</option><option value="25" >第 25 世 · 樂昌</option><option value="26" >第 26 世 · 堂傳</option><option value="27" >第 27 世 · 齊芳</option><option value="28" >第 28 世 · 紀賢</option><option value="29" selected>第 29 世 · 譚璞才</option>
+        </select>
+        <button id="next" aria-label="下一代" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <p class="intro">點選樹上的名字查看族譜記錄，沿著樹根上溯廣東譚氏二十九代世系。</p>
+    <div class="grove">
+      <div class="painting" role="group" aria-label="父子世系">
+        <picture><source media="(max-width: 700px)" srcset="assets/tree-mobile.webp"><img src="assets/tree.webp" alt="" width="1774" height="887" loading="lazy"></picture>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" class="limbs wide" aria-hidden="true"><path data-limb="a" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q491 532 398 509 C332 456 339 567 294 595 S218 547 115 588"/><path data-limb="b" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q484 543 409 487 C369 429 330 529 278 447 S241 409 187 322"/><path data-limb="c" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 462 458 406 420 354 C398 316 341 336 365 180"/><path data-limb="d" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 451 484 414 469 310 S478 204 500 126"/><path data-limb="e" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q485 480 549 398 C594 338 588 372 609 290 L635 180"/><path data-limb="f" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q508 550 575 505 C629 436 668 579 702 485 S770 414 813 322"/><path data-limb="g" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q508 550 575 505 C640 449 660 594 720 573 S787 553 885 588"/><path data-limb="h" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 462 459 406 420 354 Q379 298 408 353"/><path data-limb="i" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q485 480 549 398 Q570 357 592 353"/><path data-limb="j" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 462 458 406 420 354 C398 316 341 336 305 131"/><path data-limb="k" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q485 480 549 398 C594 338 588 372 609 290 L695 131"/><path data-limb="l" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q484 543 409 487 C369 429 330 529 278 447 S237 409 146 335"/><path data-limb="m" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q508 550 575 505 C629 436 668 579 702 485 S770 414 854 335"/></svg><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" class="limbs tall" aria-hidden="true"><path data-limb="a" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q499 525 347 538 C280 560 266 570 188 548"/><path data-limb="b" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q506 423 371 391 C301 388 259 423 189 332"/><path data-limb="c" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q516 310 403 259 Q332 237 284 135"/><path data-limb="d" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q516 310 445 239 Q431 179 500 114"/><path data-limb="e" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q475 315 582 278 C700 250 659 214 716 135"/><path data-limb="f" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q449 489 655 425 Q732 397 811 332"/><path data-limb="g" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q490 554 645 573 Q697 596 812 548"/><path data-limb="h" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q462 351 339 328 Q265 312 189 239"/><path data-limb="i" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q491 334 668 303 Q748 274 811 239"/><path data-limb="j" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q545 310 415 264 Q337 201 304 81"/><path data-limb="k" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q491 315 587 278 Q676 250 696 81"/><path data-limb="l" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q506 423 371 391 Q301 388 175 393"/><path data-limb="m" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q449 489 655 425 Q732 397 825 393"/></svg>
+        <div class="crown" data-family="1" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 1 世</span><span class="leaf-name">有虔</span><span class="second-name">Youqian</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">洪</span><span class="second-name">Hong</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">瀚</span><span class="second-name">Han</span>
+      </button>
+
+    </div><div class="crown" data-family="2" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 2 世</span><span class="leaf-name">瀚</span><span class="second-name">Han</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">伯倉</span><span class="second-name">Bocang</span>
+      </button>
+      <button class="root-link" data-parent="1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 有虔</button>
+    </div><div class="crown" data-family="3" data-count="8" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 3 世</span><span class="leaf-name">伯倉</span><span class="second-name">Bocang</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝玫</span><span class="second-name">Chaomei</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="l" data-tall="l" style="--x:14.6%;--y:33.5%;--mx:17.5%;--my:39.3%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝端</span><span class="second-name">Chaoduan</span>
+      </button><button type="button" class="leaf successor" data-branch="3" data-wide="j" data-tall="h" style="--x:30.5%;--y:13.1%;--mx:18.9%;--my:23.9%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">朝安</span><span class="second-name">Chao'an</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="h" data-tall="j" style="--x:40.8%;--y:35.3%;--mx:30.4%;--my:8.1%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝佐</span><span class="second-name">Chaozuo</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="i" data-tall="k" style="--x:59.2%;--y:35.3%;--mx:69.6%;--my:8.1%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝聖</span><span class="second-name">Chaosheng</span>
+      </button><button type="button" class="leaf" data-branch="6" data-wide="k" data-tall="i" style="--x:69.5%;--y:13.1%;--mx:81.1%;--my:23.9%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝用</span><span class="second-name">Chaoyong</span>
+      </button><button type="button" class="leaf" data-branch="7" data-wide="m" data-tall="m" style="--x:85.4%;--y:33.5%;--mx:82.5%;--my:39.3%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝貴</span><span class="second-name">Chaogui</span>
+      </button><button type="button" class="leaf" data-branch="8" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝靜</span><span class="second-name">Chaojing</span>
+      </button>
+      <button class="root-link" data-parent="2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 瀚</button>
+    </div><div class="crown" data-family="4" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 4 世</span><span class="leaf-name">朝安</span><span class="second-name">Chao'an</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">達</span><span class="second-name">Da</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">遠</span><span class="second-name">Yuan</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">逵</span><span class="second-name">Kui</span>
+      </button>
+      <button class="root-link" data-parent="3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 伯倉</button>
+    </div><div class="crown" data-family="5" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 5 世</span><span class="leaf-name">達</span><span class="second-name">Da</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">濬</span><span class="second-name">Jun</span>
+      </button>
+      <button class="root-link" data-parent="4"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 朝安</button>
+    </div><div class="crown" data-family="6" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 6 世</span><span class="leaf-name">濬</span><span class="second-name">Jun</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">堯臣</span><span class="second-name">Yaochen</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">舜臣</span><span class="second-name">Shunchen</span>
+      </button>
+      <button class="root-link" data-parent="5"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 達</button>
+    </div><div class="crown" data-family="7" data-count="5" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 7 世</span><span class="leaf-name">堯臣</span><span class="second-name">Yaochen</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">思誠</span><span class="second-name">Sicheng</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">思聰</span><span class="second-name">Sicong</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">思衝</span><span class="second-name">Sichong</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">思忠</span><span class="second-name">Sizhong</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">思明</span><span class="second-name">Siming</span>
+      </button>
+      <button class="root-link" data-parent="6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 濬</button>
+    </div><div class="crown" data-family="8" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 8 世</span><span class="leaf-name">思聰</span><span class="second-name">Sicong</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">仕龍</span><span class="second-name">Shilong</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">友龍</span><span class="second-name">Youlong</span>
+      </button>
+      <button class="root-link" data-parent="7"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 堯臣</button>
+    </div><div class="crown" data-family="9" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 9 世</span><span class="leaf-name">友龍</span><span class="second-name">Youlong</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">真壽</span><span class="second-name">Zhenshou</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">帝壽</span><span class="second-name">Dishou</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">斌</span><span class="second-name">Bin</span>
+      </button>
+      <button class="root-link" data-parent="8"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 思聰</button>
+    </div><div class="crown" data-family="10" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 10 世</span><span class="leaf-name">真壽</span><span class="second-name">Zhenshou</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">康惠</span><span class="second-name">Kanghui</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">康弼</span><span class="second-name">Kangbi</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">用和</span><span class="second-name">Yonghe</span>
+      </button>
+      <button class="root-link" data-parent="9"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 友龍</button>
+    </div><div class="crown" data-family="11" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 11 世</span><span class="leaf-name">康惠</span><span class="second-name">Kanghui</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">有仁</span><span class="second-name">Youren</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">有忠</span><span class="second-name">Youzhong</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">有信</span><span class="second-name">Youxin</span>
+      </button>
+      <button class="root-link" data-parent="10"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 真壽</button>
+    </div><div class="crown" data-family="12" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 12 世</span><span class="leaf-name">有仁</span><span class="second-name">Youren</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">光祖</span><span class="second-name">Guangzu</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">孟卿</span><span class="second-name">Mengqing</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">永昌</span><span class="second-name">Yongchang</span>
+      </button><button type="button" class="leaf successor" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">宗裕</span><span class="second-name">Zongyu</span>
+      </button>
+      <button class="root-link" data-parent="11"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 康惠</button>
+    </div><div class="crown" data-family="13" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 13 世</span><span class="leaf-name">宗裕</span><span class="second-name">Zongyu</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">彥英</span><span class="second-name">Yanying</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">彥傑</span><span class="second-name">Yanjie</span>
+      </button>
+      <button class="root-link" data-parent="12"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 有仁</button>
+    </div><div class="crown" data-family="14" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 14 世</span><span class="leaf-name">彥傑</span><span class="second-name">Yanjie</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">綸</span><span class="second-name">Lun</span>
+      </button>
+      <button class="root-link" data-parent="13"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 宗裕</button>
+    </div><div class="crown" data-family="15" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 15 世</span><span class="leaf-name">綸</span><span class="second-name">Lun</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">松養</span><span class="second-name">Songyang</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">松潤</span><span class="second-name">Songrun</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">松生</span><span class="second-name">Songsheng</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">松澤</span><span class="second-name">Songze</span>
+      </button>
+      <button class="root-link" data-parent="14"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 彥傑</button>
+    </div><div class="crown" data-family="16" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 16 世</span><span class="leaf-name">松潤</span><span class="second-name">Songrun</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">景才</span><span class="second-name">Jingcai</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">景安</span><span class="second-name">Jing'an</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">景富</span><span class="second-name">Jingfu</span>
+      </button>
+      <button class="root-link" data-parent="15"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 綸</button>
+    </div><div class="crown" data-family="17" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 17 世</span><span class="leaf-name">景安</span><span class="second-name">Jing'an</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝相</span><span class="second-name">Chaoxiang</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">朝爵</span><span class="second-name">Chaojue</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝任</span><span class="second-name">Chaoren</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">朝瑞</span><span class="second-name">Chaorui</span>
+      </button>
+      <button class="root-link" data-parent="16"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 松潤</button>
+    </div><div class="crown" data-family="18" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 18 世</span><span class="leaf-name">朝爵</span><span class="second-name">Chaojue</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">仁表</span><span class="second-name">Renbiao</span>
+      </button>
+      <button class="root-link" data-parent="17"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 景安</button>
+    </div><div class="crown" data-family="19" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 19 世</span><span class="leaf-name">仁表</span><span class="second-name">Renbiao</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">儒价</span><span class="second-name">Rujia</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">儒簡</span><span class="second-name">Rujian</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">儒瀚</span><span class="second-name">Ruhan</span>
+      </button>
+      <button class="root-link" data-parent="18"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 朝爵</button>
+    </div><div class="crown" data-family="20" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 20 世</span><span class="leaf-name">儒簡</span><span class="second-name">Rujian</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">胤秀</span><span class="second-name">Yinxiu</span>
+      </button>
+      <button class="root-link" data-parent="19"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 仁表</button>
+    </div><div class="crown" data-family="21" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 21 世</span><span class="leaf-name">胤秀</span><span class="second-name">Yinxiu</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">孟元</span><span class="second-name">Mengyuan</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">孟卿</span><span class="second-name">Mengqing</span>
+      </button><button type="button" class="leaf successor" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">孟采</span><span class="second-name">Mengcai</span>
+      </button>
+      <button class="root-link" data-parent="20"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 儒簡</button>
+    </div><div class="crown" data-family="22" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 22 世</span><span class="leaf-name">孟采</span><span class="second-name">Mengcai</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">名客</span><span class="second-name">Mingke</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">廓客</span><span class="second-name">Kuoke</span>
+      </button>
+      <button class="root-link" data-parent="21"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 胤秀</button>
+    </div><div class="crown" data-family="23" data-count="5" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 23 世</span><span class="leaf-name">名客</span><span class="second-name">Mingke</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">達仁</span><span class="second-name">Daren</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">達義</span><span class="second-name">Dayi</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">達禮</span><span class="second-name">Dali</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">達智</span><span class="second-name">Dazhi</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">達信</span><span class="second-name">Daxin</span>
+      </button>
+      <button class="root-link" data-parent="22"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 孟采</button>
+    </div><div class="crown" data-family="24" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 24 世</span><span class="leaf-name">達義</span><span class="second-name">Dayi</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">榮昌</span><span class="second-name">Rongchang</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">會昌</span><span class="second-name">Huichang</span>
+      </button><button type="button" class="leaf successor" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">樂昌</span><span class="second-name">Lechang</span>
+      </button>
+      <button class="root-link" data-parent="23"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 名客</button>
+    </div><div class="crown" data-family="25" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 25 世</span><span class="leaf-name">樂昌</span><span class="second-name">Lechang</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">金傳</span><span class="second-name">Jinchuan</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">玉傳</span><span class="second-name">Yuchuan</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">滿傳</span><span class="second-name">Manchuan</span>
+      </button><button type="button" class="leaf successor" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">堂傳</span><span class="second-name">Tangchuan</span>
+      </button>
+      <button class="root-link" data-parent="24"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 達義</button>
+    </div><div class="crown" data-family="26" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 26 世</span><span class="leaf-name">堂傳</span><span class="second-name">Tangchuan</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">亮芳</span><span class="second-name">Liangfang</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">齊芳</span><span class="second-name">Qifang</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">亨芳</span><span class="second-name">Hengfang</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">長芳</span><span class="second-name">Changfang</span>
+      </button>
+      <button class="root-link" data-parent="25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 樂昌</button>
+    </div><div class="crown" data-family="27" data-count="5" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 27 世</span><span class="leaf-name">齊芳</span><span class="second-name">Qifang</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">紀賢</span><span class="second-name">Jixian</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">統賢</span><span class="second-name">Tongxian</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">結賢</span><span class="second-name">Jiexian</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">總賢</span><span class="second-name">Zongxian</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">綏賢</span><span class="second-name">Suixian</span>
+      </button>
+      <button class="root-link" data-parent="26"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 堂傳</button>
+    </div><div class="crown" data-family="28" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 28 世</span><span class="leaf-name">紀賢</span><span class="second-name">Jixian</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">瓊才</span><span class="second-name">Qiongcai</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">本支</span><span class="leaf-name">譚璞才</span><span class="second-name">Pucai</span>
+      </button>
+      <button class="root-link" data-parent="27"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 齊芳</button>
+    </div><div class="crown" data-family="29" data-count="6" >
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">第 29 世</span><span class="leaf-name">譚璞才</span><span class="second-name">Tam Pok Choi</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">長子</span><span class="leaf-name">興能</span><span class="second-name">Hom</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">次子</span><span class="leaf-name">二房</span><span class="second-name">Tom</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">三子</span><span class="leaf-name">三房</span><span class="second-name">Third branch</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">四子</span><span class="leaf-name">喬松</span><span class="second-name">Tom Wong</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">五子</span><span class="leaf-name">五房</span><span class="second-name">Fifth branch</span>
+      </button><button type="button" class="leaf" data-branch="6" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">六子</span><span class="leaf-name">六房</span><span class="second-name">George Tam</span>
+      </button>
+      <button class="root-link" data-parent="28"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>父親 · 紀賢</button>
+    </div>
+      </div>
+      <div class="kin">
+        <div id="kin-record" aria-live="polite" aria-atomic="true"><div data-person="1" hidden><div data-bio="0">
+      <div class="kicker">第 1 世</div>
+      <h3>有虔 <span>Youqian</span></h3>
+      <p>有虔翁諱崇紀，字宏帙。據廣東譜記載，他於 962 年率族人遷至南雄。</p>
+      <dl>
+
+        <div><dt>配偶姓氏</dt><dd>朱氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 2 世</div>
+        <h3>洪 <span>Hong</span></h3>
+        <p>譜載洪為有虔之子。傳至璞才公的一支，出自其兄弟瀚。</p>
+        <dl><div><dt>父親</dt><dd>有虔</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 2 世 · 本支</div>
+        <h3>瀚 <span>Han</span></h3>
+        <p>兄長洪公在廣州任職。本支世系由瀚公傳下。</p>
+        <dl><div><dt>父親</dt><dd>有虔</dd></div></dl>
+      </div></div><div data-person="2" hidden><div data-bio="0">
+      <div class="kicker">第 2 世</div>
+      <h3>瀚 <span>Han</span></h3>
+      <p>兄長洪公在廣州任職。本支世系由瀚公傳下。</p>
+      <dl>
+        <div><dt>父親</dt><dd>有虔</dd></div>
+        <div><dt>配偶姓氏</dt><dd>關氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 3 世 · 本支</div>
+        <h3>伯倉 <span>Bocang</span></h3>
+        <p>廣東譜記載本支經伯倉傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>瀚</dd></div></dl>
+      </div></div><div data-person="3" hidden><div data-bio="0">
+      <div class="kicker">第 3 世</div>
+      <h3>伯倉 <span>Bocang</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>瀚</dd></div>
+        <div><dt>配偶姓氏</dt><dd>張氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>8</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝玫 <span>Chaomei</span></h3>
+        <p>譜載朝玫為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝端 <span>Chaoduan</span></h3>
+        <p>譜載朝端為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 4 世 · 本支</div>
+        <h3>朝安 <span>Chao'an</span></h3>
+        <p>廣東譜記載本支經朝安傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝佐 <span>Chaozuo</span></h3>
+        <p>譜載朝佐為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝聖 <span>Chaosheng</span></h3>
+        <p>譜載朝聖為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="6" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝用 <span>Chaoyong</span></h3>
+        <p>譜載朝用為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="7" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝貴 <span>Chaogui</span></h3>
+        <p>譜載朝貴為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div><div data-bio="8" hidden>
+        <div class="kicker">第 4 世</div>
+        <h3>朝靜 <span>Chaojing</span></h3>
+        <p>譜載朝靜為伯倉之子。傳至璞才公的一支，出自其兄弟朝安。</p>
+        <dl><div><dt>父親</dt><dd>伯倉</dd></div></dl>
+      </div></div><div data-person="4" hidden><div data-bio="0">
+      <div class="kicker">第 4 世</div>
+      <h3>朝安 <span>Chao'an</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>伯倉</dd></div>
+        <div><dt>配偶姓氏</dt><dd>徐氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 5 世 · 本支</div>
+        <h3>達 <span>Da</span></h3>
+        <p>廣東譜記載本支經達傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>朝安</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 5 世</div>
+        <h3>遠 <span>Yuan</span></h3>
+        <p>譜載遠為朝安之子。傳至璞才公的一支，出自其兄弟達。</p>
+        <dl><div><dt>父親</dt><dd>朝安</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 5 世</div>
+        <h3>逵 <span>Kui</span></h3>
+        <p>譜載逵為朝安之子。傳至璞才公的一支，出自其兄弟達。</p>
+        <dl><div><dt>父親</dt><dd>朝安</dd></div></dl>
+      </div></div><div data-person="5" hidden><div data-bio="0">
+      <div class="kicker">第 5 世</div>
+      <h3>達 <span>Da</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>朝安</dd></div>
+        <div><dt>配偶姓氏</dt><dd>何氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 6 世 · 本支</div>
+        <h3>濬 <span>Jun</span></h3>
+        <p>廣東譜記載本支經濬傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>達</dd></div></dl>
+      </div></div><div data-person="6" hidden><div data-bio="0">
+      <div class="kicker">第 6 世</div>
+      <h3>濬 <span>Jun</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>達</dd></div>
+        <div><dt>配偶姓氏</dt><dd>黎氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 7 世 · 本支</div>
+        <h3>堯臣 <span>Yaochen</span></h3>
+        <p>廣東譜記載本支經堯臣傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>濬</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 7 世</div>
+        <h3>舜臣 <span>Shunchen</span></h3>
+        <p>譜載舜臣為濬之子。傳至璞才公的一支，出自其兄弟堯臣。</p>
+        <dl><div><dt>父親</dt><dd>濬</dd></div></dl>
+      </div></div><div data-person="7" hidden><div data-bio="0">
+      <div class="kicker">第 7 世</div>
+      <h3>堯臣 <span>Yaochen</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>濬</dd></div>
+        <div><dt>配偶姓氏</dt><dd>陳氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>5</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 8 世</div>
+        <h3>思誠 <span>Sicheng</span></h3>
+        <p>譜載思誠為堯臣之子。傳至璞才公的一支，出自其兄弟思聰。</p>
+        <dl><div><dt>父親</dt><dd>堯臣</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 8 世 · 本支</div>
+        <h3>思聰 <span>Sicong</span></h3>
+        <p>廣東譜記載本支經思聰傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>堯臣</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 8 世</div>
+        <h3>思衝 <span>Sichong</span></h3>
+        <p>譜載思衝為堯臣之子。傳至璞才公的一支，出自其兄弟思聰。</p>
+        <dl><div><dt>父親</dt><dd>堯臣</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 8 世</div>
+        <h3>思忠 <span>Sizhong</span></h3>
+        <p>譜載思忠為堯臣之子。傳至璞才公的一支，出自其兄弟思聰。</p>
+        <dl><div><dt>父親</dt><dd>堯臣</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">第 8 世</div>
+        <h3>思明 <span>Siming</span></h3>
+        <p>譜載思明為堯臣之子。傳至璞才公的一支，出自其兄弟思聰。</p>
+        <dl><div><dt>父親</dt><dd>堯臣</dd></div></dl>
+      </div></div><div data-person="8" hidden><div data-bio="0">
+      <div class="kicker">第 8 世</div>
+      <h3>思聰 <span>Sicong</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>堯臣</dd></div>
+        <div><dt>配偶姓氏</dt><dd>郭氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 9 世</div>
+        <h3>仕龍 <span>Shilong</span></h3>
+        <p>譜載仕龍為思聰之子。傳至璞才公的一支，出自其兄弟友龍。</p>
+        <dl><div><dt>父親</dt><dd>思聰</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 9 世 · 本支</div>
+        <h3>友龍 <span>Youlong</span></h3>
+        <p>廣東譜記載本支經友龍傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>思聰</dd></div></dl>
+      </div></div><div data-person="9" hidden><div data-bio="0">
+      <div class="kicker">第 9 世</div>
+      <h3>友龍 <span>Youlong</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>思聰</dd></div>
+        <div><dt>配偶姓氏</dt><dd>張氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 10 世 · 本支</div>
+        <h3>真壽 <span>Zhenshou</span></h3>
+        <p>廣東譜記載本支經真壽傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>友龍</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 10 世</div>
+        <h3>帝壽 <span>Dishou</span></h3>
+        <p>譜載帝壽為友龍之子。傳至璞才公的一支，出自其兄弟真壽。</p>
+        <dl><div><dt>父親</dt><dd>友龍</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 10 世</div>
+        <h3>斌 <span>Bin</span></h3>
+        <p>譜載斌為友龍之子。傳至璞才公的一支，出自其兄弟真壽。</p>
+        <dl><div><dt>父親</dt><dd>友龍</dd></div></dl>
+      </div></div><div data-person="10" hidden><div data-bio="0">
+      <div class="kicker">第 10 世</div>
+      <h3>真壽 <span>Zhenshou</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>友龍</dd></div>
+        <div><dt>配偶姓氏</dt><dd>陳氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 11 世 · 本支</div>
+        <h3>康惠 <span>Kanghui</span></h3>
+        <p>廣東譜記載本支經康惠傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>真壽</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 11 世</div>
+        <h3>康弼 <span>Kangbi</span></h3>
+        <p>譜載康弼為真壽之子。傳至璞才公的一支，出自其兄弟康惠。</p>
+        <dl><div><dt>父親</dt><dd>真壽</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 11 世</div>
+        <h3>用和 <span>Yonghe</span></h3>
+        <p>譜載用和為真壽之子。傳至璞才公的一支，出自其兄弟康惠。</p>
+        <dl><div><dt>父親</dt><dd>真壽</dd></div></dl>
+      </div></div><div data-person="11" hidden><div data-bio="0">
+      <div class="kicker">第 11 世</div>
+      <h3>康惠 <span>Kanghui</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>真壽</dd></div>
+        <div><dt>配偶姓氏</dt><dd>許氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 12 世 · 本支</div>
+        <h3>有仁 <span>Youren</span></h3>
+        <p>廣東譜記載本支經有仁傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>康惠</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 12 世</div>
+        <h3>有忠 <span>Youzhong</span></h3>
+        <p>譜載有忠為康惠之子。傳至璞才公的一支，出自其兄弟有仁。</p>
+        <dl><div><dt>父親</dt><dd>康惠</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 12 世</div>
+        <h3>有信 <span>Youxin</span></h3>
+        <p>譜載有信為康惠之子。傳至璞才公的一支，出自其兄弟有仁。</p>
+        <dl><div><dt>父親</dt><dd>康惠</dd></div></dl>
+      </div></div><div data-person="12" hidden><div data-bio="0">
+      <div class="kicker">第 12 世</div>
+      <h3>有仁 <span>Youren</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>康惠</dd></div>
+        <div><dt>配偶姓氏</dt><dd>梁氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 13 世</div>
+        <h3>光祖 <span>Guangzu</span></h3>
+        <p>譜載光祖為有仁之子。傳至璞才公的一支，出自其兄弟宗裕。</p>
+        <dl><div><dt>父親</dt><dd>有仁</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 13 世</div>
+        <h3>孟卿 <span>Mengqing</span></h3>
+        <p>譜載孟卿為有仁之子。傳至璞才公的一支，出自其兄弟宗裕。</p>
+        <dl><div><dt>父親</dt><dd>有仁</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 13 世</div>
+        <h3>永昌 <span>Yongchang</span></h3>
+        <p>譜載永昌為有仁之子。傳至璞才公的一支，出自其兄弟宗裕。</p>
+        <dl><div><dt>父親</dt><dd>有仁</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 13 世 · 本支</div>
+        <h3>宗裕 <span>Zongyu</span></h3>
+        <p>廣東譜記載本支經宗裕傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>有仁</dd></div></dl>
+      </div></div><div data-person="13" hidden><div data-bio="0">
+      <div class="kicker">第 13 世</div>
+      <h3>宗裕 <span>Zongyu</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>有仁</dd></div>
+        <div><dt>配偶姓氏</dt><dd>陳氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 14 世</div>
+        <h3>彥英 <span>Yanying</span></h3>
+        <p>譜載彥英為宗裕之子。傳至璞才公的一支，出自其兄弟彥傑。</p>
+        <dl><div><dt>父親</dt><dd>宗裕</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 14 世 · 本支</div>
+        <h3>彥傑 <span>Yanjie</span></h3>
+        <p>廣東譜記載本支經彥傑傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>宗裕</dd></div></dl>
+      </div></div><div data-person="14" hidden><div data-bio="0">
+      <div class="kicker">第 14 世</div>
+      <h3>彥傑 <span>Yanjie</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>宗裕</dd></div>
+        <div><dt>配偶姓氏</dt><dd>森氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 15 世 · 本支</div>
+        <h3>綸 <span>Lun</span></h3>
+        <p>廣東譜記載本支經綸傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>彥傑</dd></div></dl>
+      </div></div><div data-person="15" hidden><div data-bio="0">
+      <div class="kicker">第 15 世</div>
+      <h3>綸 <span>Lun</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>彥傑</dd></div>
+        <div><dt>配偶姓氏</dt><dd>鄭氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 16 世</div>
+        <h3>松養 <span>Songyang</span></h3>
+        <p>譜載松養為綸之子。傳至璞才公的一支，出自其兄弟松潤。</p>
+        <dl><div><dt>父親</dt><dd>綸</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 16 世 · 本支</div>
+        <h3>松潤 <span>Songrun</span></h3>
+        <p>廣東譜記載本支經松潤傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>綸</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 16 世</div>
+        <h3>松生 <span>Songsheng</span></h3>
+        <p>譜載松生為綸之子。傳至璞才公的一支，出自其兄弟松潤。</p>
+        <dl><div><dt>父親</dt><dd>綸</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 16 世</div>
+        <h3>松澤 <span>Songze</span></h3>
+        <p>譜載松澤為綸之子。傳至璞才公的一支，出自其兄弟松潤。</p>
+        <dl><div><dt>父親</dt><dd>綸</dd></div></dl>
+      </div></div><div data-person="16" hidden><div data-bio="0">
+      <div class="kicker">第 16 世</div>
+      <h3>松潤 <span>Songrun</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>綸</dd></div>
+        <div><dt>配偶姓氏</dt><dd>林氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 17 世</div>
+        <h3>景才 <span>Jingcai</span></h3>
+        <p>譜載景才為松潤之子。傳至璞才公的一支，出自其兄弟景安。</p>
+        <dl><div><dt>父親</dt><dd>松潤</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 17 世 · 本支</div>
+        <h3>景安 <span>Jing'an</span></h3>
+        <p>廣東譜記載本支經景安傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>松潤</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 17 世</div>
+        <h3>景富 <span>Jingfu</span></h3>
+        <p>譜載景富為松潤之子。傳至璞才公的一支，出自其兄弟景安。</p>
+        <dl><div><dt>父親</dt><dd>松潤</dd></div></dl>
+      </div></div><div data-person="17" hidden><div data-bio="0">
+      <div class="kicker">第 17 世</div>
+      <h3>景安 <span>Jing'an</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>松潤</dd></div>
+        <div><dt>配偶姓氏</dt><dd>陳氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 18 世</div>
+        <h3>朝相 <span>Chaoxiang</span></h3>
+        <p>譜載朝相為景安之子。傳至璞才公的一支，出自其兄弟朝爵。</p>
+        <dl><div><dt>父親</dt><dd>景安</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 18 世 · 本支</div>
+        <h3>朝爵 <span>Chaojue</span></h3>
+        <p>廣東譜記載本支經朝爵傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>景安</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 18 世</div>
+        <h3>朝任 <span>Chaoren</span></h3>
+        <p>譜載朝任為景安之子。傳至璞才公的一支，出自其兄弟朝爵。</p>
+        <dl><div><dt>父親</dt><dd>景安</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 18 世</div>
+        <h3>朝瑞 <span>Chaorui</span></h3>
+        <p>譜載朝瑞為景安之子。傳至璞才公的一支，出自其兄弟朝爵。</p>
+        <dl><div><dt>父親</dt><dd>景安</dd></div></dl>
+      </div></div><div data-person="18" hidden><div data-bio="0">
+      <div class="kicker">第 18 世</div>
+      <h3>朝爵 <span>Chaojue</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>景安</dd></div>
+        <div><dt>配偶姓氏</dt><dd>伍氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 19 世 · 本支</div>
+        <h3>仁表 <span>Renbiao</span></h3>
+        <p>廣東譜記載本支經仁表傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>朝爵</dd></div></dl>
+      </div></div><div data-person="19" hidden><div data-bio="0">
+      <div class="kicker">第 19 世</div>
+      <h3>仁表 <span>Renbiao</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>朝爵</dd></div>
+        <div><dt>配偶姓氏</dt><dd>鄺氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 20 世</div>
+        <h3>儒价 <span>Rujia</span></h3>
+        <p>譜載儒价為仁表之子。傳至璞才公的一支，出自其兄弟儒簡。</p>
+        <dl><div><dt>父親</dt><dd>仁表</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 20 世 · 本支</div>
+        <h3>儒簡 <span>Rujian</span></h3>
+        <p>旅美後人以儒簡公之名成立美國儒簡親誼會。</p>
+        <dl><div><dt>父親</dt><dd>仁表</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 20 世</div>
+        <h3>儒瀚 <span>Ruhan</span></h3>
+        <p>譜載儒瀚為仁表之子。傳至璞才公的一支，出自其兄弟儒簡。</p>
+        <dl><div><dt>父親</dt><dd>仁表</dd></div></dl>
+      </div></div><div data-person="20" hidden><div data-bio="0">
+      <div class="kicker">第 20 世</div>
+      <h3>儒簡 <span>Rujian</span></h3>
+      <p>旅美後人以儒簡公之名成立美國儒簡親誼會。</p>
+      <dl>
+        <div><dt>父親</dt><dd>仁表</dd></div>
+        <div><dt>配偶姓氏</dt><dd>張氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 21 世 · 本支</div>
+        <h3>胤秀 <span>Yinxiu</span></h3>
+        <p>廣東譜記載本支經胤秀傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>儒簡</dd></div></dl>
+      </div></div><div data-person="21" hidden><div data-bio="0">
+      <div class="kicker">第 21 世</div>
+      <h3>胤秀 <span>Yinxiu</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>儒簡</dd></div>
+        <div><dt>配偶姓氏</dt><dd>余氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 22 世</div>
+        <h3>孟元 <span>Mengyuan</span></h3>
+        <p>譜載孟元為胤秀之子。傳至璞才公的一支，出自其兄弟孟采。</p>
+        <dl><div><dt>父親</dt><dd>胤秀</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 22 世</div>
+        <h3>孟卿 <span>Mengqing</span></h3>
+        <p>譜載孟卿為胤秀之子。傳至璞才公的一支，出自其兄弟孟采。</p>
+        <dl><div><dt>父親</dt><dd>胤秀</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 22 世 · 本支</div>
+        <h3>孟采 <span>Mengcai</span></h3>
+        <p>廣東譜記載本支經孟采傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>胤秀</dd></div></dl>
+      </div></div><div data-person="22" hidden><div data-bio="0">
+      <div class="kicker">第 22 世</div>
+      <h3>孟采 <span>Mengcai</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>胤秀</dd></div>
+        <div><dt>配偶姓氏</dt><dd>鄭氏、伍氏、關氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 23 世 · 本支</div>
+        <h3>名客 <span>Mingke</span></h3>
+        <p>廣東譜記載本支經名客傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>孟采</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 23 世</div>
+        <h3>廓客 <span>Kuoke</span></h3>
+        <p>譜載廓客為孟采之子。傳至璞才公的一支，出自其兄弟名客。</p>
+        <dl><div><dt>父親</dt><dd>孟采</dd></div></dl>
+      </div></div><div data-person="23" hidden><div data-bio="0">
+      <div class="kicker">第 23 世</div>
+      <h3>名客 <span>Mingke</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>孟采</dd></div>
+        <div><dt>配偶姓氏</dt><dd>梁氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>5</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 24 世</div>
+        <h3>達仁 <span>Daren</span></h3>
+        <p>譜載達仁為名客之子。傳至璞才公的一支，出自其兄弟達義。</p>
+        <dl><div><dt>父親</dt><dd>名客</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 24 世 · 本支</div>
+        <h3>達義 <span>Dayi</span></h3>
+        <p>廣東譜記載本支經達義傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>名客</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 24 世</div>
+        <h3>達禮 <span>Dali</span></h3>
+        <p>譜載達禮為名客之子。傳至璞才公的一支，出自其兄弟達義。</p>
+        <dl><div><dt>父親</dt><dd>名客</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 24 世</div>
+        <h3>達智 <span>Dazhi</span></h3>
+        <p>譜載達智為名客之子。傳至璞才公的一支，出自其兄弟達義。</p>
+        <dl><div><dt>父親</dt><dd>名客</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">第 24 世</div>
+        <h3>達信 <span>Daxin</span></h3>
+        <p>譜載達信為名客之子。傳至璞才公的一支，出自其兄弟達義。</p>
+        <dl><div><dt>父親</dt><dd>名客</dd></div></dl>
+      </div></div><div data-person="24" hidden><div data-bio="0">
+      <div class="kicker">第 24 世</div>
+      <h3>達義 <span>Dayi</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>名客</dd></div>
+        <div><dt>配偶姓氏</dt><dd>馬氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 25 世</div>
+        <h3>榮昌 <span>Rongchang</span></h3>
+        <p>譜載榮昌為達義之子。傳至璞才公的一支，出自其兄弟樂昌。</p>
+        <dl><div><dt>父親</dt><dd>達義</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 25 世</div>
+        <h3>會昌 <span>Huichang</span></h3>
+        <p>譜載會昌為達義之子。傳至璞才公的一支，出自其兄弟樂昌。</p>
+        <dl><div><dt>父親</dt><dd>達義</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 25 世 · 本支</div>
+        <h3>樂昌 <span>Lechang</span></h3>
+        <p>廣東譜記載本支經樂昌傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>達義</dd></div></dl>
+      </div></div><div data-person="25" hidden><div data-bio="0">
+      <div class="kicker">第 25 世</div>
+      <h3>樂昌 <span>Lechang</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>達義</dd></div>
+        <div><dt>配偶姓氏</dt><dd>余氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 26 世</div>
+        <h3>金傳 <span>Jinchuan</span></h3>
+        <p>譜載金傳為樂昌之子。傳至璞才公的一支，出自其兄弟堂傳。</p>
+        <dl><div><dt>父親</dt><dd>樂昌</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 26 世</div>
+        <h3>玉傳 <span>Yuchuan</span></h3>
+        <p>譜載玉傳為樂昌之子。傳至璞才公的一支，出自其兄弟堂傳。</p>
+        <dl><div><dt>父親</dt><dd>樂昌</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 26 世</div>
+        <h3>滿傳 <span>Manchuan</span></h3>
+        <p>譜載滿傳為樂昌之子。傳至璞才公的一支，出自其兄弟堂傳。</p>
+        <dl><div><dt>父親</dt><dd>樂昌</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 26 世 · 本支</div>
+        <h3>堂傳 <span>Tangchuan</span></h3>
+        <p>堂傳公諱發祥。</p>
+        <dl><div><dt>父親</dt><dd>樂昌</dd></div></dl>
+      </div></div><div data-person="26" hidden><div data-bio="0">
+      <div class="kicker">第 26 世</div>
+      <h3>堂傳 <span>Tangchuan</span></h3>
+      <p>堂傳公諱發祥。</p>
+      <dl>
+        <div><dt>父親</dt><dd>樂昌</dd></div>
+        <div><dt>配偶姓氏</dt><dd>梁氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 27 世</div>
+        <h3>亮芳 <span>Liangfang</span></h3>
+        <p>譜載亮芳為堂傳之子。傳至璞才公的一支，出自其兄弟齊芳。</p>
+        <dl><div><dt>父親</dt><dd>堂傳</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 27 世 · 本支</div>
+        <h3>齊芳 <span>Qifang</span></h3>
+        <p>廣東譜記載本支經齊芳傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>堂傳</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 27 世</div>
+        <h3>亨芳 <span>Hengfang</span></h3>
+        <p>譜載亨芳為堂傳之子。傳至璞才公的一支，出自其兄弟齊芳。</p>
+        <dl><div><dt>父親</dt><dd>堂傳</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 27 世</div>
+        <h3>長芳 <span>Changfang</span></h3>
+        <p>譜載長芳為堂傳之子。傳至璞才公的一支，出自其兄弟齊芳。</p>
+        <dl><div><dt>父親</dt><dd>堂傳</dd></div></dl>
+      </div></div><div data-person="27" hidden><div data-bio="0">
+      <div class="kicker">第 27 世</div>
+      <h3>齊芳 <span>Qifang</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>堂傳</dd></div>
+        <div><dt>配偶姓氏</dt><dd>鄧氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>5</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 28 世 · 本支</div>
+        <h3>紀賢 <span>Jixian</span></h3>
+        <p>廣東譜記載本支經紀賢傳至璞才公。</p>
+        <dl><div><dt>父親</dt><dd>齊芳</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 28 世</div>
+        <h3>統賢 <span>Tongxian</span></h3>
+        <p>譜載統賢為齊芳之子。傳至璞才公的一支，出自其兄弟紀賢。</p>
+        <dl><div><dt>父親</dt><dd>齊芳</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 28 世</div>
+        <h3>結賢 <span>Jiexian</span></h3>
+        <p>譜載結賢為齊芳之子。傳至璞才公的一支，出自其兄弟紀賢。</p>
+        <dl><div><dt>父親</dt><dd>齊芳</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 28 世</div>
+        <h3>總賢 <span>Zongxian</span></h3>
+        <p>譜載總賢為齊芳之子。傳至璞才公的一支，出自其兄弟紀賢。</p>
+        <dl><div><dt>父親</dt><dd>齊芳</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">第 28 世</div>
+        <h3>綏賢 <span>Suixian</span></h3>
+        <p>譜載綏賢為齊芳之子。傳至璞才公的一支，出自其兄弟紀賢。</p>
+        <dl><div><dt>父親</dt><dd>齊芳</dd></div></dl>
+      </div></div><div data-person="28" hidden><div data-bio="0">
+      <div class="kicker">第 28 世</div>
+      <h3>紀賢 <span>Jixian</span></h3>
+
+      <dl>
+        <div><dt>父親</dt><dd>齊芳</dd></div>
+        <div><dt>配偶姓氏</dt><dd>司徒氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 29 世</div>
+        <h3>瓊才 <span>Qiongcai</span></h3>
+        <p>譜載瓊才為紀賢之子。傳至璞才公的一支，出自其兄弟譚璞才。</p>
+        <dl><div><dt>父親</dt><dd>紀賢</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 29 世 · 本支</div>
+        <h3>譚璞才 <span>Pucai</span></h3>
+        <p>璞才公是紀賢之子、齊芳之孫，英文名為 Tom Pock Choy。璞才公的六個兒子各成一房。</p>
+        <dl><div><dt>父親</dt><dd>紀賢</dd></div></dl>
+      </div></div><div data-person="29" ><div data-bio="0">
+      <div class="kicker">第 29 世</div>
+      <h3>譚璞才 <span>Tam Pok Choi</span></h3>
+      <p>璞才公是紀賢之子、齊芳之孫，英文名為 Tom Pock Choy。璞才公的六個兒子各成一房。</p>
+      <dl>
+        <div><dt>父親</dt><dd>紀賢</dd></div>
+        <div><dt>配偶姓氏</dt><dd>余氏、甘氏</dd></div>
+        <div><dt>譜載兒子</dt><dd>6</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">第 30 世 · 長子</div>
+        <h3>譚興能</h3>
+        <p>長子興能生於 1898 年，卒於 1937 年。其後人以 Hom 為英文姓氏。廣東譜提及這一房在 2004 年編成的中英文家譜。</p>
+        <dl><div><dt>父親</dt><dd>譚璞才</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">第 30 世 · 次子</div>
+        <h3>二房・Tom 一支</h3>
+        <p>次子一房後人以 Tom 為英文姓氏。家族文獻同時提及長房和二房於 2004 年編成的家譜，兩房同出璞才公。</p>
+        <dl><div><dt>父親</dt><dd>譚璞才</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">第 30 世 · 三子</div>
+        <h3>三房</h3>
+        <p>廣東譜將此房列為第三房。2026 年整理的資料仍缺這一房的後代世系表。</p>
+        <dl><div><dt>父親</dt><dd>譚璞才</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">第 30 世 · 四子</div>
+        <h3>譚喬松</h3>
+        <p>四子喬松於 1949 年設立琢琹堂，後來提議選出委員，照料祖墓及安排每年聚會。他於 2018 年 10 月 14 日在番禺辭世。</p>
+        <dl><div><dt>父親</dt><dd>譚璞才</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">第 30 世 · 五子</div>
+        <h3>五房</h3>
+        <p>廣東譜列有璞才公第五子。2026 年彙整六房資料時，五房的後代世系表仍然缺失。</p>
+        <dl><div><dt>父親</dt><dd>譚璞才</dd></div></dl>
+      </div><div data-bio="6" hidden>
+        <div class="kicker">第 30 世 · 六子</div>
+        <h3>六子 George Tam</h3>
+        <p>六子於 2024 年 6 月 22 日在溫哥華辭世。六房記錄於 2026 年 12 月加入。總表寫作「喬建」，分房記錄則為「喬劍」，正確用字仍待核實。</p>
+        <dl><div><dt>父親</dt><dd>譚璞才</dd></div></dl>
+      </div></div></div>
+        <div class="kin-actions">
+          <button id="follow" hidden>下溯至 <span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          <button id="six"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4"/></svg>六房分支</button>
         </div>
       </div>
-      <p class="intro">廣東譜記載了從有虔公至璞才公的一脈世系。璞才公六子為第三十世，分為六房。</p>
-      <div id="branches" class="tree-panel">
-    <button class="patriarch" data-branch="0" aria-pressed="true" aria-controls="branch-record">
-      <span class="small">第 29 世</span><span class="root-title">譚璞才<em>Tam Pok Choi</em></span>
-    </button>
-    <div class="offspring">
-      <div class="twig"><button data-branch="1" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">長子</span>
-        <span class="branch-title">興能</span>
-        <span class="alias">Hom</span>
-      </button></div><div class="twig"><button data-branch="2" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">次子</span>
-        <span class="branch-title">二房</span>
-        <span class="alias">Tom</span>
-      </button></div><div class="twig"><button data-branch="3" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">三子</span>
-        <span class="branch-title">三房</span>
-        <span class="alias">Third branch</span>
-      </button></div><div class="twig"><button data-branch="4" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">四子</span>
-        <span class="branch-title">喬松</span>
-        <span class="alias">Tom Wong</span>
-      </button></div><div class="twig"><button data-branch="5" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">五子</span>
-        <span class="branch-title">五房</span>
-        <span class="alias">Fifth branch</span>
-      </button></div><div class="twig"><button data-branch="6" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">六子</span>
-        <span class="branch-title">六房</span>
-        <span class="alias">George Tam</span>
-      </button></div>
     </div>
-    <div id="branch-record" class="reading" aria-live="polite" aria-atomic="true">
-      <div data-bio="0"><h3>譚璞才 · Tom Pock Choy</h3>
-      <p>璞才公是紀賢之子、齊芳之孫，為六房之祖。族譜記有兩位配偶，分別為余氏和甘氏。點選各房可閱覽記錄。</p></div>
-      <div data-bio="1" hidden><h3>譚興能</h3><p>長子興能生於 1898 年，卒於 1937 年。其後人以 Hom 為英文姓氏。廣東譜提及這一房在 2004 年編成的中英文家譜。</p></div><div data-bio="2" hidden><h3>二房・Tom 一支</h3><p>次子一房後人以 Tom 為英文姓氏。家族文獻同時提及長房和二房於 2004 年編成的家譜，兩房同出璞才公。</p></div><div data-bio="3" hidden><h3>三房</h3><p>廣東譜將此房列為第三房。2026 年整理的資料仍缺這一房的後代世系表。</p></div><div data-bio="4" hidden><h3>譚喬松</h3><p>四子喬松於 1949 年設立琢琹堂，後來提議選出委員，照料祖墓及安排每年聚會。他於 2018 年 10 月 14 日在番禺辭世。</p></div><div data-bio="5" hidden><h3>五房</h3><p>廣東譜列有璞才公第五子。2026 年彙整六房資料時，五房的後代世系表仍然缺失。</p></div><div data-bio="6" hidden><h3>六子 George Tam</h3><p>六子於 2024 年 6 月 22 日在溫哥華辭世。六房記錄於 2026 年 12 月加入。總表寫作「喬建」，分房記錄則為「喬劍」，正確用字仍待核實。</p></div>
-    </div>
-  </div>
-  <div id="ancestry" class="tree-panel" hidden>
-    <div class="line-head">
-      <label for="jump">選擇世代</label>
-      <select id="jump">
-      <option value="1">1 · 有虔 Hongzhi</option><option value="2">2 · 瀚 Han</option><option value="3">3 · 伯倉 Bocang</option><option value="4">4 · 朝安 Chao'an</option><option value="5">5 · 達 Da</option><option value="6">6 · 濬 Jun</option><option value="7">7 · 堯臣 Yaochen</option><option value="8">8 · 思聰 Sicong</option><option value="9">9 · 友龍 Youlong</option><option value="10">10 · 真壽 Zhenshou</option><option value="11">11 · 康惠 Kanghui</option><option value="12">12 · 有仁 Youren</option><option value="13">13 · 宗裕 Zongyu</option><option value="14">14 · 彥傑 Yanjie</option><option value="15">15 · 綸 Lun</option><option value="16">16 · 松潤 Songrun</option><option value="17">17 · 景安 Jing'an</option><option value="18">18 · 朝爵 Chaojue</option><option value="19">19 · 仁表 Renbiao</option><option value="20">20 · 儒簡 Rujian</option><option value="21">21 · 胤秀 Yinxiu</option><option value="22">22 · 孟采 Mengcai</option><option value="23">23 · 名客 Mingke</option><option value="24">24 · 達義 Dayi</option><option value="25">25 · 樂昌 Lechang</option><option value="26">26 · 堂傳 Tangchuan</option><option value="27">27 · 齊芳 Qifang</option><option value="28">28 · 紀賢 Jixian</option><option value="29">29 · 璞才 Pucai</option>
-      </select>
-    </div>
-    <div class="direct">
-      <button data-gen="1" aria-pressed="true" aria-controls="genealogy-record" >
-        <span class="small">第 1 世</span><span class="branch-title">有虔</span>
-        <span class="alias">Hongzhi</span></button><button data-gen="2" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">第 2 世</span><span class="branch-title">瀚</span>
-        <span class="alias">Han</span></button><button data-gen="3" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">第 3 世</span><span class="branch-title">伯倉</span>
-        <span class="alias">Bocang</span></button><button data-gen="4" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">第 4 世</span><span class="branch-title">朝安</span>
-        <span class="alias">Chao'an</span></button><button data-gen="5" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">第 5 世</span><span class="branch-title">達</span>
-        <span class="alias">Da</span></button><button data-gen="6" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 6 世</span><span class="branch-title">濬</span>
-        <span class="alias">Jun</span></button><button data-gen="7" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 7 世</span><span class="branch-title">堯臣</span>
-        <span class="alias">Yaochen</span></button><button data-gen="8" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 8 世</span><span class="branch-title">思聰</span>
-        <span class="alias">Sicong</span></button><button data-gen="9" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 9 世</span><span class="branch-title">友龍</span>
-        <span class="alias">Youlong</span></button><button data-gen="10" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 10 世</span><span class="branch-title">真壽</span>
-        <span class="alias">Zhenshou</span></button><button data-gen="11" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 11 世</span><span class="branch-title">康惠</span>
-        <span class="alias">Kanghui</span></button><button data-gen="12" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 12 世</span><span class="branch-title">有仁</span>
-        <span class="alias">Youren</span></button><button data-gen="13" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 13 世</span><span class="branch-title">宗裕</span>
-        <span class="alias">Zongyu</span></button><button data-gen="14" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 14 世</span><span class="branch-title">彥傑</span>
-        <span class="alias">Yanjie</span></button><button data-gen="15" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 15 世</span><span class="branch-title">綸</span>
-        <span class="alias">Lun</span></button><button data-gen="16" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 16 世</span><span class="branch-title">松潤</span>
-        <span class="alias">Songrun</span></button><button data-gen="17" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 17 世</span><span class="branch-title">景安</span>
-        <span class="alias">Jing'an</span></button><button data-gen="18" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 18 世</span><span class="branch-title">朝爵</span>
-        <span class="alias">Chaojue</span></button><button data-gen="19" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 19 世</span><span class="branch-title">仁表</span>
-        <span class="alias">Renbiao</span></button><button data-gen="20" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 20 世</span><span class="branch-title">儒簡</span>
-        <span class="alias">Rujian</span></button><button data-gen="21" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 21 世</span><span class="branch-title">胤秀</span>
-        <span class="alias">Yinxiu</span></button><button data-gen="22" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 22 世</span><span class="branch-title">孟采</span>
-        <span class="alias">Mengcai</span></button><button data-gen="23" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 23 世</span><span class="branch-title">名客</span>
-        <span class="alias">Mingke</span></button><button data-gen="24" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 24 世</span><span class="branch-title">達義</span>
-        <span class="alias">Dayi</span></button><button data-gen="25" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 25 世</span><span class="branch-title">樂昌</span>
-        <span class="alias">Lechang</span></button><button data-gen="26" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 26 世</span><span class="branch-title">堂傳</span>
-        <span class="alias">Tangchuan</span></button><button data-gen="27" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 27 世</span><span class="branch-title">齊芳</span>
-        <span class="alias">Qifang</span></button><button data-gen="28" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 28 世</span><span class="branch-title">紀賢</span>
-        <span class="alias">Jixian</span></button><button data-gen="29" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">第 29 世</span><span class="branch-title">璞才</span>
-        <span class="alias">Pucai</span></button>
-    </div>
-    <div id="genealogy-record" class="reading" aria-live="polite" aria-atomic="true">
-    <div data-person="1" ><h3>有虔 · Hongzhi</h3>
-      <p>有虔翁諱崇紀，字宏帙。 譜載有 2 子，配偶為朱氏。
-      本支傳至瀚。</p></div><div data-person="2" hidden><h3>瀚 · Han</h3>
-      <p>兄長洪公在廣州任職。此一支由瀚公傳下。 譜載有 1 子，配偶為關氏。
-      本支傳至伯倉。</p></div><div data-person="3" hidden><h3>伯倉 · Bocang</h3>
-      <p> 譜載有 8 子，配偶為張氏。
-      本支傳至朝安。</p></div><div data-person="4" hidden><h3>朝安 · Chao'an</h3>
-      <p> 譜載有 3 子，配偶為徐氏。
-      本支傳至達。</p></div><div data-person="5" hidden><h3>達 · Da</h3>
-      <p> 譜載有 1 子，配偶為何氏。
-      本支傳至濬。</p></div><div data-person="6" hidden><h3>濬 · Jun</h3>
-      <p> 譜載有 2 子，配偶為黎氏。
-      本支傳至堯臣。</p></div><div data-person="7" hidden><h3>堯臣 · Yaochen</h3>
-      <p> 譜載有 5 子，配偶為陳氏。
-      本支傳至思聰。</p></div><div data-person="8" hidden><h3>思聰 · Sicong</h3>
-      <p> 譜載有 2 子，配偶為郭氏。
-      本支傳至友龍。</p></div><div data-person="9" hidden><h3>友龍 · Youlong</h3>
-      <p> 譜載有 3 子，配偶為張氏。
-      本支傳至真壽。</p></div><div data-person="10" hidden><h3>真壽 · Zhenshou</h3>
-      <p> 譜載有 3 子，配偶為陳氏。
-      本支傳至康惠。</p></div><div data-person="11" hidden><h3>康惠 · Kanghui</h3>
-      <p> 譜載有 3 子，配偶為許氏。
-      本支傳至有仁。</p></div><div data-person="12" hidden><h3>有仁 · Youren</h3>
-      <p> 譜載有 4 子，配偶為梁氏。
-      本支傳至宗裕。</p></div><div data-person="13" hidden><h3>宗裕 · Zongyu</h3>
-      <p> 譜載有 2 子，配偶為陳氏。
-      本支傳至彥傑。</p></div><div data-person="14" hidden><h3>彥傑 · Yanjie</h3>
-      <p> 譜載有 1 子，配偶為森氏。
-      本支傳至綸。</p></div><div data-person="15" hidden><h3>綸 · Lun</h3>
-      <p> 譜載有 4 子，配偶為鄭氏。
-      本支傳至松潤。</p></div><div data-person="16" hidden><h3>松潤 · Songrun</h3>
-      <p> 譜載有 3 子，配偶為林氏。
-      本支傳至景安。</p></div><div data-person="17" hidden><h3>景安 · Jing'an</h3>
-      <p> 譜載有 4 子，配偶為陳氏。
-      本支傳至朝爵。</p></div><div data-person="18" hidden><h3>朝爵 · Chaojue</h3>
-      <p> 譜載有 1 子，配偶為伍氏。
-      本支傳至仁表。</p></div><div data-person="19" hidden><h3>仁表 · Renbiao</h3>
-      <p> 譜載有 3 子，配偶為鄺氏。
-      本支傳至儒簡。</p></div><div data-person="20" hidden><h3>儒簡 · Rujian</h3>
-      <p>旅美後人以儒簡公之名成立美國儒簡親誼會。 譜載有 1 子，配偶為張氏。
-      本支傳至胤秀。</p></div><div data-person="21" hidden><h3>胤秀 · Yinxiu</h3>
-      <p> 譜載有 3 子，配偶為余氏。
-      本支傳至孟采。</p></div><div data-person="22" hidden><h3>孟采 · Mengcai</h3>
-      <p> 譜載有 2 子，配偶為鄭氏、伍氏、關氏。
-      本支傳至名客。</p></div><div data-person="23" hidden><h3>名客 · Mingke</h3>
-      <p> 譜載有 5 子，配偶為梁氏。
-      本支傳至達義。</p></div><div data-person="24" hidden><h3>達義 · Dayi</h3>
-      <p> 譜載有 3 子，配偶為馬氏。
-      本支傳至樂昌。</p></div><div data-person="25" hidden><h3>樂昌 · Lechang</h3>
-      <p> 譜載有 4 子，配偶為余氏。
-      本支傳至堂傳。</p></div><div data-person="26" hidden><h3>堂傳 · Tangchuan</h3>
-      <p>堂傳公諱發祥。 譜載有 4 子，配偶為梁氏。
-      本支傳至齊芳。</p></div><div data-person="27" hidden><h3>齊芳 · Qifang</h3>
-      <p> 譜載有 5 子，配偶為鄧氏。
-      本支傳至紀賢。</p></div><div data-person="28" hidden><h3>紀賢 · Jixian</h3>
-      <p> 譜載有 2 子，配偶為司徒氏。
-      本支傳至璞才。</p></div><div data-person="29" hidden><h3>璞才 · Pucai</h3>
-      <p>璞才公的六個兒子分為六房。 譜載有 6 子，配偶為余氏、甘氏。
-      </p></div>
-    </div>
-    <div class="pager"><button class="text-btn prev" id="prev" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>上五代</button>
-    <span id="gen-range">1–5 / 29</span>
-    <button class="text-btn" id="next">下五代<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
-  </div>
     </div>
   </section>
   <section id="poem">

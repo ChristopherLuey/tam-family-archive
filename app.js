@@ -49,38 +49,70 @@ function press(attr,value) {
 function showOnly(attr,value) {
   for(const element of all('[data-'+attr+']')) element.hidden = element.dataset[attr]!==String(value)
 }
-function selectView(view) {
-  press('view',view)
-  for(const panel of all('.tree-panel')) panel.hidden=panel.id!==view
-}
-function selectBranch(value) {
-  press('branch',value)
-  showOnly('bio',value)
-}
 function selectLetter(value) {
   press('letter',value)
   showOnly('verse',value)
 }
-let start = 1
-function selectGeneration(g) {
-  start = Math.floor((g-1)/5)*5+1
-  const end = Math.min(start+4,29)
-  for(const b of all('[data-gen]')) b.hidden = +b.dataset.gen<start || +b.dataset.gen>end
-  press('gen',g)
-  showOnly('person',g)
-  find('#prev').disabled = start===1
-  find('#next').disabled = end===29
-  find('#jump').value = String(g)
-  find('#gen-range').textContent=start+'–'+end+' / 29'
-}
-for (const [attr,select] of Object.entries({view:selectView,branch:selectBranch,letter:selectLetter,gen:selectGeneration})) {
-  for(const b of all('[data-'+attr+']')) {
-    b.addEventListener('click',()=>select(attr==='gen'?Number(b.dataset.gen):b.dataset[attr]))
+for(const b of all('[data-letter]')) b.addEventListener('click',()=>selectLetter(b.dataset.letter))
+
+const tree = find('#tree')
+const jump = find('#jump')
+const follow = find('#follow')
+const six = find('#six')
+let generation=29
+let selected=0
+
+function lightBranch(button){
+  for(const path of all('[data-limb]')) {
+    const orientation=path.parentElement.classList.contains('tall')?'tall':'wide'
+    path.classList.toggle('lit',path.dataset.limb===button.dataset[orientation])
   }
 }
-find('#jump').addEventListener('change',e=>selectGeneration(Number(e.target.value)))
-find('#prev').addEventListener('click',()=>selectGeneration(start-5))
-find('#next').addEventListener('click',()=>selectGeneration(start+5))
+function selectBranch(value){
+  const family=find('[data-family="'+generation+'"]')
+  const button=family.querySelector('[data-branch="'+value+'"]') || family.querySelector('.trunk')
+  selected=Number(button.dataset.branch)
+  for(const node of family.querySelectorAll('[data-branch]')) {
+    node.setAttribute('aria-pressed',String(node===button))
+  }
+  for(const note of find('[data-person="'+generation+'"]').querySelectorAll('[data-bio]')) {
+    note.hidden=Number(note.dataset.bio)!==selected
+  }
+  const direct=family.querySelector('.successor')
+  lightBranch(selected?button:direct||button)
+  follow.hidden=!direct
+  if(direct) follow.querySelector('span').textContent=direct.querySelector('.leaf-name').textContent
+  six.hidden=(generation===29)
+  find('.kin-actions').hidden=!direct && six.hidden
+}
+function selectGeneration(number,branch=0){
+  if(number<1||number>29)return
+  generation=number
+  jump.value=String(number)
+  showOnly('family',number)
+  showOnly('person',number)
+  find('#prev').disabled=number===1
+  find('#next').disabled=number===29
+  selectBranch(branch)
+}
+function visitGeneration(number){
+  selectGeneration(number)
+  const trunk=tree.querySelector('.crown:not([hidden]) .trunk')
+  trunk.focus({preventScroll:true})
+  if(tree.getBoundingClientRect().top < 0) tree.scrollIntoView({block:'start'})
+}
+
+tree.addEventListener('click',event=>{
+  const button=event.target.closest('button')
+  if(!button) return
+  if(button.hasAttribute('data-branch'))selectBranch(Number(button.dataset.branch))
+  if(button.hasAttribute('data-parent'))visitGeneration(Number(button.dataset.parent))
+})
+jump.addEventListener('change',()=>selectGeneration(Number(jump.value)))
+find('#prev').addEventListener('click',()=>selectGeneration(generation-1))
+find('#next').addEventListener('click',()=>selectGeneration(generation+1))
+follow.addEventListener('click',()=>visitGeneration(generation+1))
+six.addEventListener('click',()=>visitGeneration(29))
 
 // A chapter opens the chronology at the corresponding place.
 function openTimeline(place) {
@@ -104,10 +136,10 @@ function localizeLink(){
   url.search=''
   const section = timeline.open ? 'journey' : active
   url.hash = section==='home'?'':section
-  const branch=find('[data-branch][aria-pressed=true]').dataset.branch
+  const branch=String(selected)
   const letter=find('[data-letter][aria-pressed=true]').dataset.letter
-  if(find('#branches').hidden) url.searchParams.set('generation',find('#jump').value)
-  if(branch!=='0') url.searchParams.set('branch',branch)
+  if(generation<29) url.searchParams.set('generation',String(generation))
+  if(branch!=='0') url.searchParams.set(generation===29?'branch':'son',branch)
   if(letter!=='9') url.searchParams.set('character',letter)
   const items=all('details').map((el,i)=>el.open?i:'').join('')
   if(items) url.searchParams.set('documents',items)
@@ -119,12 +151,8 @@ function numberParam(key,max,fallback) {
   const raw=current.get(key)
   return raw!==null && /^\d+$/.test(raw) && +raw<=max?+raw:fallback
 }
-const generation=numberParam('generation',29,0)
-if(generation>0) {
-  selectView('ancestry')
-  selectGeneration(generation)
-}
-selectBranch(numberParam('branch',6,0))
+const initial=numberParam('generation',29,29)||29
+selectGeneration(initial,initial===29?numberParam('branch',6,0):numberParam('son',8,0))
 selectLetter(numberParam('character',21,9))
 all('details').forEach((el,i)=>{el.open=(current.get('documents')||'').includes(String(i))})
 highlight()

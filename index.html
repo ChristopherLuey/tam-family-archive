@@ -15,8 +15,9 @@
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="tree.css">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -72,183 +73,1095 @@
   <section id="tree">
     <div class="wrap block">
       <div class="section-head">
-        <h2>Family tree<span lang="zh-Hant">家族世系</span></h2>
-        <div class="switch" role="group" aria-label="Tree view">
-          <button data-view="branches" aria-pressed="true" aria-controls="branches">Six branches</button>
-          <button data-view="ancestry" aria-pressed="false" aria-controls="ancestry">Generations 1–29</button>
+      <h2>Family tree<span lang="zh-Hant">家族世系</span></h2>
+      <div class="gen-picker">
+        <button id="prev" aria-label="Previous generation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <select id="jump" aria-label="Choose a generation">
+          <option value="1" >Generation 1 · Youqian</option><option value="2" >Generation 2 · Han</option><option value="3" >Generation 3 · Bocang</option><option value="4" >Generation 4 · Chao'an</option><option value="5" >Generation 5 · Da</option><option value="6" >Generation 6 · Jun</option><option value="7" >Generation 7 · Yaochen</option><option value="8" >Generation 8 · Sicong</option><option value="9" >Generation 9 · Youlong</option><option value="10" >Generation 10 · Zhenshou</option><option value="11" >Generation 11 · Kanghui</option><option value="12" >Generation 12 · Youren</option><option value="13" >Generation 13 · Zongyu</option><option value="14" >Generation 14 · Yanjie</option><option value="15" >Generation 15 · Lun</option><option value="16" >Generation 16 · Songrun</option><option value="17" >Generation 17 · Jing'an</option><option value="18" >Generation 18 · Chaojue</option><option value="19" >Generation 19 · Renbiao</option><option value="20" >Generation 20 · Rujian</option><option value="21" >Generation 21 · Yinxiu</option><option value="22" >Generation 22 · Mengcai</option><option value="23" >Generation 23 · Mingke</option><option value="24" >Generation 24 · Dayi</option><option value="25" >Generation 25 · Lechang</option><option value="26" >Generation 26 · Tangchuan</option><option value="27" >Generation 27 · Qifang</option><option value="28" >Generation 28 · Jixian</option><option value="29" selected>Generation 29 · Tam Pok Choi</option>
+        </select>
+        <button id="next" aria-label="Next generation" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <p class="intro">Select a name to read its record. Start at the roots to trace the family back through 29 generations.</p>
+    <div class="grove">
+      <div class="painting" role="group" aria-label="Father and sons">
+        <picture><source media="(max-width: 700px)" srcset="assets/tree-mobile.webp"><img src="assets/tree.webp" alt="" width="1774" height="887" loading="lazy"></picture>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" class="limbs wide" aria-hidden="true"><path data-limb="a" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q491 532 398 509 C332 456 339 567 294 595 S218 547 115 588"/><path data-limb="b" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q484 543 409 487 C369 429 330 529 278 447 S241 409 187 322"/><path data-limb="c" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 462 458 406 420 354 C398 316 341 336 365 180"/><path data-limb="d" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 451 484 414 469 310 S478 204 500 126"/><path data-limb="e" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q485 480 549 398 C594 338 588 372 609 290 L635 180"/><path data-limb="f" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q508 550 575 505 C629 436 668 579 702 485 S770 414 813 322"/><path data-limb="g" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q508 550 575 505 C640 449 660 594 720 573 S787 553 885 588"/><path data-limb="h" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 462 459 406 420 354 Q379 298 408 353"/><path data-limb="i" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q485 480 549 398 Q570 357 592 353"/><path data-limb="j" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 C495 462 458 406 420 354 C398 316 341 336 305 131"/><path data-limb="k" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q485 480 549 398 C594 338 588 372 609 290 L695 131"/><path data-limb="l" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q484 543 409 487 C369 429 330 529 278 447 S237 409 146 335"/><path data-limb="m" pathLength="1" vector-effect="non-scaling-stroke" d="M490 693 Q508 550 575 505 C629 436 668 579 702 485 S770 414 854 335"/></svg><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" class="limbs tall" aria-hidden="true"><path data-limb="a" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q499 525 347 538 C280 560 266 570 188 548"/><path data-limb="b" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q506 423 371 391 C301 388 259 423 189 332"/><path data-limb="c" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q516 310 403 259 Q332 237 284 135"/><path data-limb="d" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q516 310 445 239 Q431 179 500 114"/><path data-limb="e" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q475 315 582 278 C700 250 659 214 716 135"/><path data-limb="f" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q449 489 655 425 Q732 397 811 332"/><path data-limb="g" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q490 554 645 573 Q697 596 812 548"/><path data-limb="h" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q462 351 339 328 Q265 312 189 239"/><path data-limb="i" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q491 334 668 303 Q748 274 811 239"/><path data-limb="j" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q545 310 415 264 Q337 201 304 81"/><path data-limb="k" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q491 315 587 278 Q676 250 696 81"/><path data-limb="l" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q506 423 371 391 Q301 388 175 393"/><path data-limb="m" pathLength="1" vector-effect="non-scaling-stroke" d="M492 759 Q449 489 655 425 Q732 397 825 393"/></svg>
+        <div class="crown" data-family="1" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 1</span><span class="leaf-name">Youqian</span><span class="second-name">有虔</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Hong</span><span class="second-name">洪</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Han</span><span class="second-name">瀚</span>
+      </button>
+
+    </div><div class="crown" data-family="2" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 2</span><span class="leaf-name">Han</span><span class="second-name">瀚</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Bocang</span><span class="second-name">伯倉</span>
+      </button>
+      <button class="root-link" data-parent="1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Youqian</button>
+    </div><div class="crown" data-family="3" data-count="8" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 3</span><span class="leaf-name">Bocang</span><span class="second-name">伯倉</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaomei</span><span class="second-name">朝玫</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="l" data-tall="l" style="--x:14.6%;--y:33.5%;--mx:17.5%;--my:39.3%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaoduan</span><span class="second-name">朝端</span>
+      </button><button type="button" class="leaf successor" data-branch="3" data-wide="j" data-tall="h" style="--x:30.5%;--y:13.1%;--mx:18.9%;--my:23.9%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Chao'an</span><span class="second-name">朝安</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="h" data-tall="j" style="--x:40.8%;--y:35.3%;--mx:30.4%;--my:8.1%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaozuo</span><span class="second-name">朝佐</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="i" data-tall="k" style="--x:59.2%;--y:35.3%;--mx:69.6%;--my:8.1%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaosheng</span><span class="second-name">朝聖</span>
+      </button><button type="button" class="leaf" data-branch="6" data-wide="k" data-tall="i" style="--x:69.5%;--y:13.1%;--mx:81.1%;--my:23.9%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaoyong</span><span class="second-name">朝用</span>
+      </button><button type="button" class="leaf" data-branch="7" data-wide="m" data-tall="m" style="--x:85.4%;--y:33.5%;--mx:82.5%;--my:39.3%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaogui</span><span class="second-name">朝貴</span>
+      </button><button type="button" class="leaf" data-branch="8" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaojing</span><span class="second-name">朝靜</span>
+      </button>
+      <button class="root-link" data-parent="2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Han</button>
+    </div><div class="crown" data-family="4" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 4</span><span class="leaf-name">Chao'an</span><span class="second-name">朝安</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Da</span><span class="second-name">達</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Yuan</span><span class="second-name">遠</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Kui</span><span class="second-name">逵</span>
+      </button>
+      <button class="root-link" data-parent="3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Bocang</button>
+    </div><div class="crown" data-family="5" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 5</span><span class="leaf-name">Da</span><span class="second-name">達</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Jun</span><span class="second-name">濬</span>
+      </button>
+      <button class="root-link" data-parent="4"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Chao'an</button>
+    </div><div class="crown" data-family="6" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 6</span><span class="leaf-name">Jun</span><span class="second-name">濬</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Yaochen</span><span class="second-name">堯臣</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Shunchen</span><span class="second-name">舜臣</span>
+      </button>
+      <button class="root-link" data-parent="5"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Da</button>
+    </div><div class="crown" data-family="7" data-count="5" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 7</span><span class="leaf-name">Yaochen</span><span class="second-name">堯臣</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Sicheng</span><span class="second-name">思誠</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Sicong</span><span class="second-name">思聰</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Sichong</span><span class="second-name">思衝</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Sizhong</span><span class="second-name">思忠</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Siming</span><span class="second-name">思明</span>
+      </button>
+      <button class="root-link" data-parent="6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Jun</button>
+    </div><div class="crown" data-family="8" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 8</span><span class="leaf-name">Sicong</span><span class="second-name">思聰</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Shilong</span><span class="second-name">仕龍</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Youlong</span><span class="second-name">友龍</span>
+      </button>
+      <button class="root-link" data-parent="7"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Yaochen</button>
+    </div><div class="crown" data-family="9" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 9</span><span class="leaf-name">Youlong</span><span class="second-name">友龍</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Zhenshou</span><span class="second-name">真壽</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Dishou</span><span class="second-name">帝壽</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Bin</span><span class="second-name">斌</span>
+      </button>
+      <button class="root-link" data-parent="8"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Sicong</button>
+    </div><div class="crown" data-family="10" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 10</span><span class="leaf-name">Zhenshou</span><span class="second-name">真壽</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Kanghui</span><span class="second-name">康惠</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Kangbi</span><span class="second-name">康弼</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Yonghe</span><span class="second-name">用和</span>
+      </button>
+      <button class="root-link" data-parent="9"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Youlong</button>
+    </div><div class="crown" data-family="11" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 11</span><span class="leaf-name">Kanghui</span><span class="second-name">康惠</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Youren</span><span class="second-name">有仁</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Youzhong</span><span class="second-name">有忠</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Youxin</span><span class="second-name">有信</span>
+      </button>
+      <button class="root-link" data-parent="10"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Zhenshou</button>
+    </div><div class="crown" data-family="12" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 12</span><span class="leaf-name">Youren</span><span class="second-name">有仁</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Guangzu</span><span class="second-name">光祖</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Mengqing</span><span class="second-name">孟卿</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Yongchang</span><span class="second-name">永昌</span>
+      </button><button type="button" class="leaf successor" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Zongyu</span><span class="second-name">宗裕</span>
+      </button>
+      <button class="root-link" data-parent="11"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Kanghui</button>
+    </div><div class="crown" data-family="13" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 13</span><span class="leaf-name">Zongyu</span><span class="second-name">宗裕</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Yanying</span><span class="second-name">彥英</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Yanjie</span><span class="second-name">彥傑</span>
+      </button>
+      <button class="root-link" data-parent="12"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Youren</button>
+    </div><div class="crown" data-family="14" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 14</span><span class="leaf-name">Yanjie</span><span class="second-name">彥傑</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Lun</span><span class="second-name">綸</span>
+      </button>
+      <button class="root-link" data-parent="13"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Zongyu</button>
+    </div><div class="crown" data-family="15" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 15</span><span class="leaf-name">Lun</span><span class="second-name">綸</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Songyang</span><span class="second-name">松養</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Songrun</span><span class="second-name">松潤</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Songsheng</span><span class="second-name">松生</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Songze</span><span class="second-name">松澤</span>
+      </button>
+      <button class="root-link" data-parent="14"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Yanjie</button>
+    </div><div class="crown" data-family="16" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 16</span><span class="leaf-name">Songrun</span><span class="second-name">松潤</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Jingcai</span><span class="second-name">景才</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Jing'an</span><span class="second-name">景安</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Jingfu</span><span class="second-name">景富</span>
+      </button>
+      <button class="root-link" data-parent="15"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Lun</button>
+    </div><div class="crown" data-family="17" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 17</span><span class="leaf-name">Jing'an</span><span class="second-name">景安</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaoxiang</span><span class="second-name">朝相</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Chaojue</span><span class="second-name">朝爵</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaoren</span><span class="second-name">朝任</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Chaorui</span><span class="second-name">朝瑞</span>
+      </button>
+      <button class="root-link" data-parent="16"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Songrun</button>
+    </div><div class="crown" data-family="18" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 18</span><span class="leaf-name">Chaojue</span><span class="second-name">朝爵</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Renbiao</span><span class="second-name">仁表</span>
+      </button>
+      <button class="root-link" data-parent="17"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Jing'an</button>
+    </div><div class="crown" data-family="19" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 19</span><span class="leaf-name">Renbiao</span><span class="second-name">仁表</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Rujia</span><span class="second-name">儒价</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Rujian</span><span class="second-name">儒簡</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Ruhan</span><span class="second-name">儒瀚</span>
+      </button>
+      <button class="root-link" data-parent="18"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Chaojue</button>
+    </div><div class="crown" data-family="20" data-count="1" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 20</span><span class="leaf-name">Rujian</span><span class="second-name">儒簡</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Yinxiu</span><span class="second-name">胤秀</span>
+      </button>
+      <button class="root-link" data-parent="19"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Renbiao</button>
+    </div><div class="crown" data-family="21" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 21</span><span class="leaf-name">Yinxiu</span><span class="second-name">胤秀</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Mengyuan</span><span class="second-name">孟元</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Mengqing</span><span class="second-name">孟卿</span>
+      </button><button type="button" class="leaf successor" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Mengcai</span><span class="second-name">孟采</span>
+      </button>
+      <button class="root-link" data-parent="20"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Rujian</button>
+    </div><div class="crown" data-family="22" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 22</span><span class="leaf-name">Mengcai</span><span class="second-name">孟采</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Mingke</span><span class="second-name">名客</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Kuoke</span><span class="second-name">廓客</span>
+      </button>
+      <button class="root-link" data-parent="21"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Yinxiu</button>
+    </div><div class="crown" data-family="23" data-count="5" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 23</span><span class="leaf-name">Mingke</span><span class="second-name">名客</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Daren</span><span class="second-name">達仁</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Dayi</span><span class="second-name">達義</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Dali</span><span class="second-name">達禮</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Dazhi</span><span class="second-name">達智</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Daxin</span><span class="second-name">達信</span>
+      </button>
+      <button class="root-link" data-parent="22"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Mengcai</button>
+    </div><div class="crown" data-family="24" data-count="3" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 24</span><span class="leaf-name">Dayi</span><span class="second-name">達義</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Rongchang</span><span class="second-name">榮昌</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Huichang</span><span class="second-name">會昌</span>
+      </button><button type="button" class="leaf successor" data-branch="3" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Lechang</span><span class="second-name">樂昌</span>
+      </button>
+      <button class="root-link" data-parent="23"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Mingke</button>
+    </div><div class="crown" data-family="25" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 25</span><span class="leaf-name">Lechang</span><span class="second-name">樂昌</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Jinchuan</span><span class="second-name">金傳</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Yuchuan</span><span class="second-name">玉傳</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Manchuan</span><span class="second-name">滿傳</span>
+      </button><button type="button" class="leaf successor" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Tangchuan</span><span class="second-name">堂傳</span>
+      </button>
+      <button class="root-link" data-parent="24"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Dayi</button>
+    </div><div class="crown" data-family="26" data-count="4" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 26</span><span class="leaf-name">Tangchuan</span><span class="second-name">堂傳</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Liangfang</span><span class="second-name">亮芳</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Qifang</span><span class="second-name">齊芳</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Hengfang</span><span class="second-name">亨芳</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Changfang</span><span class="second-name">長芳</span>
+      </button>
+      <button class="root-link" data-parent="25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Lechang</button>
+    </div><div class="crown" data-family="27" data-count="5" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 27</span><span class="leaf-name">Qifang</span><span class="second-name">齊芳</span>
+      </button>
+      <button type="button" class="leaf successor" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Jixian</span><span class="second-name">紀賢</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Tongxian</span><span class="second-name">統賢</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="d" data-tall="d" style="--x:50%;--y:12.6%;--mx:50%;--my:11.4%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Jiexian</span><span class="second-name">結賢</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Zongxian</span><span class="second-name">總賢</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Suixian</span><span class="second-name">綏賢</span>
+      </button>
+      <button class="root-link" data-parent="26"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Tangchuan</button>
+    </div><div class="crown" data-family="28" data-count="2" hidden>
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 28</span><span class="leaf-name">Jixian</span><span class="second-name">紀賢</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="leaf-name">Qiongcai</span><span class="second-name">瓊才</span>
+      </button><button type="button" class="leaf successor" data-branch="2" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Direct line</span><span class="leaf-name">Tam Pok Choi</span><span class="second-name">璞才</span>
+      </button>
+      <button class="root-link" data-parent="27"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Qifang</button>
+    </div><div class="crown" data-family="29" data-count="6" >
+      <button type="button" class="trunk" data-branch="0" aria-pressed="true" aria-controls="kin-record">
+        <span class="rank">Generation 29</span><span class="leaf-name">Tam Pok Choi</span><span class="second-name">譚璞才</span>
+      </button>
+      <button type="button" class="leaf" data-branch="1" data-wide="a" data-tall="a" style="--x:11.5%;--y:58.8%;--mx:18.8%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">First son</span><span class="leaf-name">Hom</span><span class="second-name">興能</span>
+      </button><button type="button" class="leaf" data-branch="2" data-wide="b" data-tall="b" style="--x:18.7%;--y:32.2%;--mx:18.9%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Second son</span><span class="leaf-name">Tom</span><span class="second-name">二房</span>
+      </button><button type="button" class="leaf" data-branch="3" data-wide="c" data-tall="c" style="--x:36.5%;--y:18%;--mx:28.4%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Third son</span><span class="leaf-name">Third branch</span><span class="second-name">三房</span>
+      </button><button type="button" class="leaf" data-branch="4" data-wide="e" data-tall="e" style="--x:63.5%;--y:18%;--mx:71.6%;--my:13.5%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Fourth son</span><span class="leaf-name">Tom Wong</span><span class="second-name">喬松</span>
+      </button><button type="button" class="leaf" data-branch="5" data-wide="f" data-tall="f" style="--x:81.3%;--y:32.2%;--mx:81.1%;--my:33.2%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Fifth son</span><span class="leaf-name">Fifth branch</span><span class="second-name">五房</span>
+      </button><button type="button" class="leaf" data-branch="6" data-wide="g" data-tall="g" style="--x:88.5%;--y:58.8%;--mx:81.2%;--my:54.8%" aria-controls="kin-record" aria-pressed="false">
+        <span class="rank">Sixth son</span><span class="leaf-name">George Tam</span><span class="second-name">六房</span>
+      </button>
+      <button class="root-link" data-parent="28"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>Father · Jixian</button>
+    </div>
+      </div>
+      <div class="kin">
+        <div id="kin-record" aria-live="polite" aria-atomic="true"><div data-person="1" hidden><div data-bio="0">
+      <div class="kicker">Generation 1</div>
+      <h3>Youqian <span>有虔</span></h3>
+      <p>Youqian, also known as Hongzhi (宏帙), led his family to Nanxiong in 962 according to the Guangdong register.</p>
+      <dl>
+
+        <div><dt>Wife’s surname</dt><dd>Zhu (朱)</dd></div>
+        <div><dt>Sons listed</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 2</div>
+        <h3>Hong <span>洪</span></h3>
+        <p>The register lists Hong among Youqian’s sons. The line to Tam Pok Choi runs through his brother Han.</p>
+        <dl><div><dt>Father</dt><dd>Youqian</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 2 · Direct line</div>
+        <h3>Han <span>瀚</span></h3>
+        <p>His brother Hong held office in Guangzhou. The genealogy follows Han’s descendants.</p>
+        <dl><div><dt>Father</dt><dd>Youqian</dd></div></dl>
+      </div></div><div data-person="2" hidden><div data-bio="0">
+      <div class="kicker">Generation 2</div>
+      <h3>Han <span>瀚</span></h3>
+      <p>His brother Hong held office in Guangzhou. The genealogy follows Han’s descendants.</p>
+      <dl>
+        <div><dt>Father</dt><dd>Youqian</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Guan (關)</dd></div>
+        <div><dt>Sons listed</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 3 · Direct line</div>
+        <h3>Bocang <span>伯倉</span></h3>
+        <p>The register follows Bocang’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Han</dd></div></dl>
+      </div></div><div data-person="3" hidden><div data-bio="0">
+      <div class="kicker">Generation 3</div>
+      <h3>Bocang <span>伯倉</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Han</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Zhang (張)</dd></div>
+        <div><dt>Sons listed</dt><dd>8</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaomei <span>朝玫</span></h3>
+        <p>The register lists Chaomei among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaoduan <span>朝端</span></h3>
+        <p>The register lists Chaoduan among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 4 · Direct line</div>
+        <h3>Chao'an <span>朝安</span></h3>
+        <p>The register follows Chao'an’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaozuo <span>朝佐</span></h3>
+        <p>The register lists Chaozuo among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaosheng <span>朝聖</span></h3>
+        <p>The register lists Chaosheng among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="6" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaoyong <span>朝用</span></h3>
+        <p>The register lists Chaoyong among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="7" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaogui <span>朝貴</span></h3>
+        <p>The register lists Chaogui among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div><div data-bio="8" hidden>
+        <div class="kicker">Generation 4</div>
+        <h3>Chaojing <span>朝靜</span></h3>
+        <p>The register lists Chaojing among Bocang’s sons. The line to Tam Pok Choi runs through his brother Chao'an.</p>
+        <dl><div><dt>Father</dt><dd>Bocang</dd></div></dl>
+      </div></div><div data-person="4" hidden><div data-bio="0">
+      <div class="kicker">Generation 4</div>
+      <h3>Chao'an <span>朝安</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Bocang</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Xu (徐)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 5 · Direct line</div>
+        <h3>Da <span>達</span></h3>
+        <p>The register follows Da’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Chao'an</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 5</div>
+        <h3>Yuan <span>遠</span></h3>
+        <p>The register lists Yuan among Chao'an’s sons. The line to Tam Pok Choi runs through his brother Da.</p>
+        <dl><div><dt>Father</dt><dd>Chao'an</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 5</div>
+        <h3>Kui <span>逵</span></h3>
+        <p>The register lists Kui among Chao'an’s sons. The line to Tam Pok Choi runs through his brother Da.</p>
+        <dl><div><dt>Father</dt><dd>Chao'an</dd></div></dl>
+      </div></div><div data-person="5" hidden><div data-bio="0">
+      <div class="kicker">Generation 5</div>
+      <h3>Da <span>達</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Chao'an</dd></div>
+        <div><dt>Wife’s surname</dt><dd>He (何)</dd></div>
+        <div><dt>Sons listed</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 6 · Direct line</div>
+        <h3>Jun <span>濬</span></h3>
+        <p>The register follows Jun’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Da</dd></div></dl>
+      </div></div><div data-person="6" hidden><div data-bio="0">
+      <div class="kicker">Generation 6</div>
+      <h3>Jun <span>濬</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Da</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Li (黎)</dd></div>
+        <div><dt>Sons listed</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 7 · Direct line</div>
+        <h3>Yaochen <span>堯臣</span></h3>
+        <p>The register follows Yaochen’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Jun</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 7</div>
+        <h3>Shunchen <span>舜臣</span></h3>
+        <p>The register lists Shunchen among Jun’s sons. The line to Tam Pok Choi runs through his brother Yaochen.</p>
+        <dl><div><dt>Father</dt><dd>Jun</dd></div></dl>
+      </div></div><div data-person="7" hidden><div data-bio="0">
+      <div class="kicker">Generation 7</div>
+      <h3>Yaochen <span>堯臣</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Jun</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Chen (陳)</dd></div>
+        <div><dt>Sons listed</dt><dd>5</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 8</div>
+        <h3>Sicheng <span>思誠</span></h3>
+        <p>The register lists Sicheng among Yaochen’s sons. The line to Tam Pok Choi runs through his brother Sicong.</p>
+        <dl><div><dt>Father</dt><dd>Yaochen</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 8 · Direct line</div>
+        <h3>Sicong <span>思聰</span></h3>
+        <p>The register follows Sicong’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Yaochen</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 8</div>
+        <h3>Sichong <span>思衝</span></h3>
+        <p>The register lists Sichong among Yaochen’s sons. The line to Tam Pok Choi runs through his brother Sicong.</p>
+        <dl><div><dt>Father</dt><dd>Yaochen</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 8</div>
+        <h3>Sizhong <span>思忠</span></h3>
+        <p>The register lists Sizhong among Yaochen’s sons. The line to Tam Pok Choi runs through his brother Sicong.</p>
+        <dl><div><dt>Father</dt><dd>Yaochen</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">Generation 8</div>
+        <h3>Siming <span>思明</span></h3>
+        <p>The register lists Siming among Yaochen’s sons. The line to Tam Pok Choi runs through his brother Sicong.</p>
+        <dl><div><dt>Father</dt><dd>Yaochen</dd></div></dl>
+      </div></div><div data-person="8" hidden><div data-bio="0">
+      <div class="kicker">Generation 8</div>
+      <h3>Sicong <span>思聰</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Yaochen</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Guo (郭)</dd></div>
+        <div><dt>Sons listed</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 9</div>
+        <h3>Shilong <span>仕龍</span></h3>
+        <p>The register lists Shilong among Sicong’s sons. The line to Tam Pok Choi runs through his brother Youlong.</p>
+        <dl><div><dt>Father</dt><dd>Sicong</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 9 · Direct line</div>
+        <h3>Youlong <span>友龍</span></h3>
+        <p>The register follows Youlong’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Sicong</dd></div></dl>
+      </div></div><div data-person="9" hidden><div data-bio="0">
+      <div class="kicker">Generation 9</div>
+      <h3>Youlong <span>友龍</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Sicong</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Zhang (張)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 10 · Direct line</div>
+        <h3>Zhenshou <span>真壽</span></h3>
+        <p>The register follows Zhenshou’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Youlong</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 10</div>
+        <h3>Dishou <span>帝壽</span></h3>
+        <p>The register lists Dishou among Youlong’s sons. The line to Tam Pok Choi runs through his brother Zhenshou.</p>
+        <dl><div><dt>Father</dt><dd>Youlong</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 10</div>
+        <h3>Bin <span>斌</span></h3>
+        <p>The register lists Bin among Youlong’s sons. The line to Tam Pok Choi runs through his brother Zhenshou.</p>
+        <dl><div><dt>Father</dt><dd>Youlong</dd></div></dl>
+      </div></div><div data-person="10" hidden><div data-bio="0">
+      <div class="kicker">Generation 10</div>
+      <h3>Zhenshou <span>真壽</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Youlong</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Chen (陳)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 11 · Direct line</div>
+        <h3>Kanghui <span>康惠</span></h3>
+        <p>The register follows Kanghui’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Zhenshou</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 11</div>
+        <h3>Kangbi <span>康弼</span></h3>
+        <p>The register lists Kangbi among Zhenshou’s sons. The line to Tam Pok Choi runs through his brother Kanghui.</p>
+        <dl><div><dt>Father</dt><dd>Zhenshou</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 11</div>
+        <h3>Yonghe <span>用和</span></h3>
+        <p>The register lists Yonghe among Zhenshou’s sons. The line to Tam Pok Choi runs through his brother Kanghui.</p>
+        <dl><div><dt>Father</dt><dd>Zhenshou</dd></div></dl>
+      </div></div><div data-person="11" hidden><div data-bio="0">
+      <div class="kicker">Generation 11</div>
+      <h3>Kanghui <span>康惠</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Zhenshou</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Xu (許)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 12 · Direct line</div>
+        <h3>Youren <span>有仁</span></h3>
+        <p>The register follows Youren’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Kanghui</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 12</div>
+        <h3>Youzhong <span>有忠</span></h3>
+        <p>The register lists Youzhong among Kanghui’s sons. The line to Tam Pok Choi runs through his brother Youren.</p>
+        <dl><div><dt>Father</dt><dd>Kanghui</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 12</div>
+        <h3>Youxin <span>有信</span></h3>
+        <p>The register lists Youxin among Kanghui’s sons. The line to Tam Pok Choi runs through his brother Youren.</p>
+        <dl><div><dt>Father</dt><dd>Kanghui</dd></div></dl>
+      </div></div><div data-person="12" hidden><div data-bio="0">
+      <div class="kicker">Generation 12</div>
+      <h3>Youren <span>有仁</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Kanghui</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Liang (梁)</dd></div>
+        <div><dt>Sons listed</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 13</div>
+        <h3>Guangzu <span>光祖</span></h3>
+        <p>The register lists Guangzu among Youren’s sons. The line to Tam Pok Choi runs through his brother Zongyu.</p>
+        <dl><div><dt>Father</dt><dd>Youren</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 13</div>
+        <h3>Mengqing <span>孟卿</span></h3>
+        <p>The register lists Mengqing among Youren’s sons. The line to Tam Pok Choi runs through his brother Zongyu.</p>
+        <dl><div><dt>Father</dt><dd>Youren</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 13</div>
+        <h3>Yongchang <span>永昌</span></h3>
+        <p>The register lists Yongchang among Youren’s sons. The line to Tam Pok Choi runs through his brother Zongyu.</p>
+        <dl><div><dt>Father</dt><dd>Youren</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 13 · Direct line</div>
+        <h3>Zongyu <span>宗裕</span></h3>
+        <p>The register follows Zongyu’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Youren</dd></div></dl>
+      </div></div><div data-person="13" hidden><div data-bio="0">
+      <div class="kicker">Generation 13</div>
+      <h3>Zongyu <span>宗裕</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Youren</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Chen (陳)</dd></div>
+        <div><dt>Sons listed</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 14</div>
+        <h3>Yanying <span>彥英</span></h3>
+        <p>The register lists Yanying among Zongyu’s sons. The line to Tam Pok Choi runs through his brother Yanjie.</p>
+        <dl><div><dt>Father</dt><dd>Zongyu</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 14 · Direct line</div>
+        <h3>Yanjie <span>彥傑</span></h3>
+        <p>The register follows Yanjie’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Zongyu</dd></div></dl>
+      </div></div><div data-person="14" hidden><div data-bio="0">
+      <div class="kicker">Generation 14</div>
+      <h3>Yanjie <span>彥傑</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Zongyu</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Sen (森)</dd></div>
+        <div><dt>Sons listed</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 15 · Direct line</div>
+        <h3>Lun <span>綸</span></h3>
+        <p>The register follows Lun’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Yanjie</dd></div></dl>
+      </div></div><div data-person="15" hidden><div data-bio="0">
+      <div class="kicker">Generation 15</div>
+      <h3>Lun <span>綸</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Yanjie</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Zheng (鄭)</dd></div>
+        <div><dt>Sons listed</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 16</div>
+        <h3>Songyang <span>松養</span></h3>
+        <p>The register lists Songyang among Lun’s sons. The line to Tam Pok Choi runs through his brother Songrun.</p>
+        <dl><div><dt>Father</dt><dd>Lun</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 16 · Direct line</div>
+        <h3>Songrun <span>松潤</span></h3>
+        <p>The register follows Songrun’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Lun</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 16</div>
+        <h3>Songsheng <span>松生</span></h3>
+        <p>The register lists Songsheng among Lun’s sons. The line to Tam Pok Choi runs through his brother Songrun.</p>
+        <dl><div><dt>Father</dt><dd>Lun</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 16</div>
+        <h3>Songze <span>松澤</span></h3>
+        <p>The register lists Songze among Lun’s sons. The line to Tam Pok Choi runs through his brother Songrun.</p>
+        <dl><div><dt>Father</dt><dd>Lun</dd></div></dl>
+      </div></div><div data-person="16" hidden><div data-bio="0">
+      <div class="kicker">Generation 16</div>
+      <h3>Songrun <span>松潤</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Lun</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Lin (林)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 17</div>
+        <h3>Jingcai <span>景才</span></h3>
+        <p>The register lists Jingcai among Songrun’s sons. The line to Tam Pok Choi runs through his brother Jing'an.</p>
+        <dl><div><dt>Father</dt><dd>Songrun</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 17 · Direct line</div>
+        <h3>Jing'an <span>景安</span></h3>
+        <p>The register follows Jing'an’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Songrun</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 17</div>
+        <h3>Jingfu <span>景富</span></h3>
+        <p>The register lists Jingfu among Songrun’s sons. The line to Tam Pok Choi runs through his brother Jing'an.</p>
+        <dl><div><dt>Father</dt><dd>Songrun</dd></div></dl>
+      </div></div><div data-person="17" hidden><div data-bio="0">
+      <div class="kicker">Generation 17</div>
+      <h3>Jing'an <span>景安</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Songrun</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Chen (陳)</dd></div>
+        <div><dt>Sons listed</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 18</div>
+        <h3>Chaoxiang <span>朝相</span></h3>
+        <p>The register lists Chaoxiang among Jing'an’s sons. The line to Tam Pok Choi runs through his brother Chaojue.</p>
+        <dl><div><dt>Father</dt><dd>Jing'an</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 18 · Direct line</div>
+        <h3>Chaojue <span>朝爵</span></h3>
+        <p>The register follows Chaojue’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Jing'an</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 18</div>
+        <h3>Chaoren <span>朝任</span></h3>
+        <p>The register lists Chaoren among Jing'an’s sons. The line to Tam Pok Choi runs through his brother Chaojue.</p>
+        <dl><div><dt>Father</dt><dd>Jing'an</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 18</div>
+        <h3>Chaorui <span>朝瑞</span></h3>
+        <p>The register lists Chaorui among Jing'an’s sons. The line to Tam Pok Choi runs through his brother Chaojue.</p>
+        <dl><div><dt>Father</dt><dd>Jing'an</dd></div></dl>
+      </div></div><div data-person="18" hidden><div data-bio="0">
+      <div class="kicker">Generation 18</div>
+      <h3>Chaojue <span>朝爵</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Jing'an</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Wu (伍)</dd></div>
+        <div><dt>Sons listed</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 19 · Direct line</div>
+        <h3>Renbiao <span>仁表</span></h3>
+        <p>The register follows Renbiao’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Chaojue</dd></div></dl>
+      </div></div><div data-person="19" hidden><div data-bio="0">
+      <div class="kicker">Generation 19</div>
+      <h3>Renbiao <span>仁表</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Chaojue</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Kuang (鄺)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 20</div>
+        <h3>Rujia <span>儒价</span></h3>
+        <p>The register lists Rujia among Renbiao’s sons. The line to Tam Pok Choi runs through his brother Rujian.</p>
+        <dl><div><dt>Father</dt><dd>Renbiao</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 20 · Direct line</div>
+        <h3>Rujian <span>儒簡</span></h3>
+        <p>His name lives on in the Yekon Association in America.</p>
+        <dl><div><dt>Father</dt><dd>Renbiao</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 20</div>
+        <h3>Ruhan <span>儒瀚</span></h3>
+        <p>The register lists Ruhan among Renbiao’s sons. The line to Tam Pok Choi runs through his brother Rujian.</p>
+        <dl><div><dt>Father</dt><dd>Renbiao</dd></div></dl>
+      </div></div><div data-person="20" hidden><div data-bio="0">
+      <div class="kicker">Generation 20</div>
+      <h3>Rujian <span>儒簡</span></h3>
+      <p>His name lives on in the Yekon Association in America.</p>
+      <dl>
+        <div><dt>Father</dt><dd>Renbiao</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Zhang (張)</dd></div>
+        <div><dt>Sons listed</dt><dd>1</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 21 · Direct line</div>
+        <h3>Yinxiu <span>胤秀</span></h3>
+        <p>The register follows Yinxiu’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Rujian</dd></div></dl>
+      </div></div><div data-person="21" hidden><div data-bio="0">
+      <div class="kicker">Generation 21</div>
+      <h3>Yinxiu <span>胤秀</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Rujian</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Yu (余)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 22</div>
+        <h3>Mengyuan <span>孟元</span></h3>
+        <p>The register lists Mengyuan among Yinxiu’s sons. The line to Tam Pok Choi runs through his brother Mengcai.</p>
+        <dl><div><dt>Father</dt><dd>Yinxiu</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 22</div>
+        <h3>Mengqing <span>孟卿</span></h3>
+        <p>The register lists Mengqing among Yinxiu’s sons. The line to Tam Pok Choi runs through his brother Mengcai.</p>
+        <dl><div><dt>Father</dt><dd>Yinxiu</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 22 · Direct line</div>
+        <h3>Mengcai <span>孟采</span></h3>
+        <p>The register follows Mengcai’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Yinxiu</dd></div></dl>
+      </div></div><div data-person="22" hidden><div data-bio="0">
+      <div class="kicker">Generation 22</div>
+      <h3>Mengcai <span>孟采</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Yinxiu</dd></div>
+        <div><dt>Wives’ surnames</dt><dd>Zheng (鄭), Wu (伍), Guan (關)</dd></div>
+        <div><dt>Sons listed</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 23 · Direct line</div>
+        <h3>Mingke <span>名客</span></h3>
+        <p>The register follows Mingke’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Mengcai</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 23</div>
+        <h3>Kuoke <span>廓客</span></h3>
+        <p>The register lists Kuoke among Mengcai’s sons. The line to Tam Pok Choi runs through his brother Mingke.</p>
+        <dl><div><dt>Father</dt><dd>Mengcai</dd></div></dl>
+      </div></div><div data-person="23" hidden><div data-bio="0">
+      <div class="kicker">Generation 23</div>
+      <h3>Mingke <span>名客</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Mengcai</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Liang (梁)</dd></div>
+        <div><dt>Sons listed</dt><dd>5</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 24</div>
+        <h3>Daren <span>達仁</span></h3>
+        <p>The register lists Daren among Mingke’s sons. The line to Tam Pok Choi runs through his brother Dayi.</p>
+        <dl><div><dt>Father</dt><dd>Mingke</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 24 · Direct line</div>
+        <h3>Dayi <span>達義</span></h3>
+        <p>The register follows Dayi’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Mingke</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 24</div>
+        <h3>Dali <span>達禮</span></h3>
+        <p>The register lists Dali among Mingke’s sons. The line to Tam Pok Choi runs through his brother Dayi.</p>
+        <dl><div><dt>Father</dt><dd>Mingke</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 24</div>
+        <h3>Dazhi <span>達智</span></h3>
+        <p>The register lists Dazhi among Mingke’s sons. The line to Tam Pok Choi runs through his brother Dayi.</p>
+        <dl><div><dt>Father</dt><dd>Mingke</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">Generation 24</div>
+        <h3>Daxin <span>達信</span></h3>
+        <p>The register lists Daxin among Mingke’s sons. The line to Tam Pok Choi runs through his brother Dayi.</p>
+        <dl><div><dt>Father</dt><dd>Mingke</dd></div></dl>
+      </div></div><div data-person="24" hidden><div data-bio="0">
+      <div class="kicker">Generation 24</div>
+      <h3>Dayi <span>達義</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Mingke</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Ma (馬)</dd></div>
+        <div><dt>Sons listed</dt><dd>3</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 25</div>
+        <h3>Rongchang <span>榮昌</span></h3>
+        <p>The register lists Rongchang among Dayi’s sons. The line to Tam Pok Choi runs through his brother Lechang.</p>
+        <dl><div><dt>Father</dt><dd>Dayi</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 25</div>
+        <h3>Huichang <span>會昌</span></h3>
+        <p>The register lists Huichang among Dayi’s sons. The line to Tam Pok Choi runs through his brother Lechang.</p>
+        <dl><div><dt>Father</dt><dd>Dayi</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 25 · Direct line</div>
+        <h3>Lechang <span>樂昌</span></h3>
+        <p>The register follows Lechang’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Dayi</dd></div></dl>
+      </div></div><div data-person="25" hidden><div data-bio="0">
+      <div class="kicker">Generation 25</div>
+      <h3>Lechang <span>樂昌</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Dayi</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Yu (余)</dd></div>
+        <div><dt>Sons listed</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 26</div>
+        <h3>Jinchuan <span>金傳</span></h3>
+        <p>The register lists Jinchuan among Lechang’s sons. The line to Tam Pok Choi runs through his brother Tangchuan.</p>
+        <dl><div><dt>Father</dt><dd>Lechang</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 26</div>
+        <h3>Yuchuan <span>玉傳</span></h3>
+        <p>The register lists Yuchuan among Lechang’s sons. The line to Tam Pok Choi runs through his brother Tangchuan.</p>
+        <dl><div><dt>Father</dt><dd>Lechang</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 26</div>
+        <h3>Manchuan <span>滿傳</span></h3>
+        <p>The register lists Manchuan among Lechang’s sons. The line to Tam Pok Choi runs through his brother Tangchuan.</p>
+        <dl><div><dt>Father</dt><dd>Lechang</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 26 · Direct line</div>
+        <h3>Tangchuan <span>堂傳</span></h3>
+        <p>His formal name was Faxiang (發祥).</p>
+        <dl><div><dt>Father</dt><dd>Lechang</dd></div></dl>
+      </div></div><div data-person="26" hidden><div data-bio="0">
+      <div class="kicker">Generation 26</div>
+      <h3>Tangchuan <span>堂傳</span></h3>
+      <p>His formal name was Faxiang (發祥).</p>
+      <dl>
+        <div><dt>Father</dt><dd>Lechang</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Liang (梁)</dd></div>
+        <div><dt>Sons listed</dt><dd>4</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 27</div>
+        <h3>Liangfang <span>亮芳</span></h3>
+        <p>The register lists Liangfang among Tangchuan’s sons. The line to Tam Pok Choi runs through his brother Qifang.</p>
+        <dl><div><dt>Father</dt><dd>Tangchuan</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 27 · Direct line</div>
+        <h3>Qifang <span>齊芳</span></h3>
+        <p>The register follows Qifang’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Tangchuan</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 27</div>
+        <h3>Hengfang <span>亨芳</span></h3>
+        <p>The register lists Hengfang among Tangchuan’s sons. The line to Tam Pok Choi runs through his brother Qifang.</p>
+        <dl><div><dt>Father</dt><dd>Tangchuan</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 27</div>
+        <h3>Changfang <span>長芳</span></h3>
+        <p>The register lists Changfang among Tangchuan’s sons. The line to Tam Pok Choi runs through his brother Qifang.</p>
+        <dl><div><dt>Father</dt><dd>Tangchuan</dd></div></dl>
+      </div></div><div data-person="27" hidden><div data-bio="0">
+      <div class="kicker">Generation 27</div>
+      <h3>Qifang <span>齊芳</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Tangchuan</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Deng (鄧)</dd></div>
+        <div><dt>Sons listed</dt><dd>5</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 28 · Direct line</div>
+        <h3>Jixian <span>紀賢</span></h3>
+        <p>The register follows Jixian’s descendants in the line to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Qifang</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 28</div>
+        <h3>Tongxian <span>統賢</span></h3>
+        <p>The register lists Tongxian among Qifang’s sons. The line to Tam Pok Choi runs through his brother Jixian.</p>
+        <dl><div><dt>Father</dt><dd>Qifang</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 28</div>
+        <h3>Jiexian <span>結賢</span></h3>
+        <p>The register lists Jiexian among Qifang’s sons. The line to Tam Pok Choi runs through his brother Jixian.</p>
+        <dl><div><dt>Father</dt><dd>Qifang</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 28</div>
+        <h3>Zongxian <span>總賢</span></h3>
+        <p>The register lists Zongxian among Qifang’s sons. The line to Tam Pok Choi runs through his brother Jixian.</p>
+        <dl><div><dt>Father</dt><dd>Qifang</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">Generation 28</div>
+        <h3>Suixian <span>綏賢</span></h3>
+        <p>The register lists Suixian among Qifang’s sons. The line to Tam Pok Choi runs through his brother Jixian.</p>
+        <dl><div><dt>Father</dt><dd>Qifang</dd></div></dl>
+      </div></div><div data-person="28" hidden><div data-bio="0">
+      <div class="kicker">Generation 28</div>
+      <h3>Jixian <span>紀賢</span></h3>
+
+      <dl>
+        <div><dt>Father</dt><dd>Qifang</dd></div>
+        <div><dt>Wife’s surname</dt><dd>Situ (司徒)</dd></div>
+        <div><dt>Sons listed</dt><dd>2</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 29</div>
+        <h3>Qiongcai <span>瓊才</span></h3>
+        <p>The register lists Qiongcai among Jixian’s sons. The line to Tam Pok Choi runs through his brother Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Jixian</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 29 · Direct line</div>
+        <h3>Tam Pok Choi <span>璞才</span></h3>
+        <p>Also known as Tom Pock Choy, he was Jixian’s son and Qifang’s grandson. Each of his six sons heads a branch of the family.</p>
+        <dl><div><dt>Father</dt><dd>Jixian</dd></div></dl>
+      </div></div><div data-person="29" ><div data-bio="0">
+      <div class="kicker">Generation 29</div>
+      <h3>Tam Pok Choi <span>譚璞才</span></h3>
+      <p>Also known as Tom Pock Choy, he was Jixian’s son and Qifang’s grandson. Each of his six sons heads a branch of the family.</p>
+      <dl>
+        <div><dt>Father</dt><dd>Jixian</dd></div>
+        <div><dt>Wives’ surnames</dt><dd>Yee (余), Kam (甘)</dd></div>
+        <div><dt>Sons listed</dt><dd>6</dd></div>
+      </dl>
+    </div><div data-bio="1" hidden>
+        <div class="kicker">Generation 30 · First son</div>
+        <h3>Doon Hing Neng Hom</h3>
+        <p>The eldest son lived from 1898 to 1937. His descendants use the spelling Hom. The register refers to a bilingual tree for this branch compiled in 2004.</p>
+        <dl><div><dt>Father</dt><dd>Tam Pok Choi</dd></div></dl>
+      </div><div data-bio="2" hidden>
+        <div class="kicker">Generation 30 · Second son</div>
+        <h3>The Tom branch</h3>
+        <p>The second son’s descendants use the spelling Tom. Their 2004 family tree is cited alongside the Hom tree. Both branches trace back to Tam Pok Choi.</p>
+        <dl><div><dt>Father</dt><dd>Tam Pok Choi</dd></div></dl>
+      </div><div data-bio="3" hidden>
+        <div class="kicker">Generation 30 · Third son</div>
+        <h3>The third branch</h3>
+        <p>The Guangdong register places this son third among the six brothers. The 2026 collection still lacks a separate tree for his descendants.</p>
+        <dl><div><dt>Father</dt><dd>Tam Pok Choi</dd></div></dl>
+      </div><div data-bio="4" hidden>
+        <div class="kicker">Generation 30 · Fourth son</div>
+        <h3>Tom Wong · Qiao Song</h3>
+        <p>The fourth son founded Dick Kim Tong in 1949. He later proposed an elected committee to care for ancestral sites and organize the yearly gathering. He died in Panyu on October 14, 2018.</p>
+        <dl><div><dt>Father</dt><dd>Tam Pok Choi</dd></div></dl>
+      </div><div data-bio="5" hidden>
+        <div class="kicker">Generation 30 · Fifth son</div>
+        <h3>The fifth branch</h3>
+        <p>The fifth son appears in the main register. A separate record of his descendants was still missing when the six branches were reviewed in 2026.</p>
+        <dl><div><dt>Father</dt><dd>Tam Pok Choi</dd></div></dl>
+      </div><div data-bio="6" hidden>
+        <div class="kicker">Generation 30 · Sixth son</div>
+        <h3>George Tam · Qiao Jian</h3>
+        <p>The sixth son died in Vancouver on June 22, 2024. His branch record was added in December 2026. The main list uses 喬建 and the branch record uses 喬劍. The spelling remains open.</p>
+        <dl><div><dt>Father</dt><dd>Tam Pok Choi</dd></div></dl>
+      </div></div></div>
+        <div class="kin-actions">
+          <button id="follow" hidden>Follow <span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          <button id="six"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4"/></svg>Six branches</button>
         </div>
       </div>
-      <p class="intro">The Guangdong register traces one line from Youqian to Tam Pok Choi. His six sons begin the next generation.</p>
-      <div id="branches" class="tree-panel">
-    <button class="patriarch" data-branch="0" aria-pressed="true" aria-controls="branch-record">
-      <span class="small">Generation 29</span><span class="root-title">Tam Pok Choi<em>譚璞才</em></span>
-    </button>
-    <div class="offspring">
-      <div class="twig"><button data-branch="1" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">First son</span>
-        <span class="branch-title">Hom</span>
-        <span class="alias">興能</span>
-      </button></div><div class="twig"><button data-branch="2" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">Second son</span>
-        <span class="branch-title">Tom</span>
-        <span class="alias">二房</span>
-      </button></div><div class="twig"><button data-branch="3" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">Third son</span>
-        <span class="branch-title">Third branch</span>
-        <span class="alias">三房</span>
-      </button></div><div class="twig"><button data-branch="4" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">Fourth son</span>
-        <span class="branch-title">Tom Wong</span>
-        <span class="alias">喬松</span>
-      </button></div><div class="twig"><button data-branch="5" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">Fifth son</span>
-        <span class="branch-title">Fifth branch</span>
-        <span class="alias">五房</span>
-      </button></div><div class="twig"><button data-branch="6" aria-pressed="false" aria-controls="branch-record">
-        <span class="small">Sixth son</span>
-        <span class="branch-title">George Tam</span>
-        <span class="alias">六房</span>
-      </button></div>
     </div>
-    <div id="branch-record" class="reading" aria-live="polite" aria-atomic="true">
-      <div data-bio="0"><h3>Tam Pok Choi · Tom Pock Choy</h3>
-      <p>The son of Jixian and grandson of Qifang, Tam Pok Choi stands at the head of six branches. The register names two wives, Yee (余) and Kam (甘). Select a son to read his branch record.</p></div>
-      <div data-bio="1" hidden><h3>Doon Hing Neng Hom</h3><p>The eldest son lived from 1898 to 1937. His descendants use the spelling Hom. The register refers to a bilingual tree for this branch compiled in 2004.</p></div><div data-bio="2" hidden><h3>The Tom branch</h3><p>The second son’s descendants use the spelling Tom. Their 2004 family tree is cited alongside the Hom tree. Both branches trace back to Tam Pok Choi.</p></div><div data-bio="3" hidden><h3>The third branch</h3><p>The Guangdong register places this son third among the six brothers. The 2026 collection still lacks a separate tree for his descendants.</p></div><div data-bio="4" hidden><h3>Tom Wong · Qiao Song</h3><p>The fourth son founded Dick Kim Tong in 1949. He later proposed an elected committee to care for ancestral sites and organize the yearly gathering. He died in Panyu on October 14, 2018.</p></div><div data-bio="5" hidden><h3>The fifth branch</h3><p>The fifth son appears in the main register. A separate record of his descendants was still missing when the six branches were reviewed in 2026.</p></div><div data-bio="6" hidden><h3>George Tam · Qiao Jian</h3><p>The sixth son died in Vancouver on June 22, 2024. His branch record was added in December 2026. The main list uses 喬建 and the branch record uses 喬劍. The spelling remains open.</p></div>
-    </div>
-  </div>
-  <div id="ancestry" class="tree-panel" hidden>
-    <div class="line-head">
-      <label for="jump">Go to a generation</label>
-      <select id="jump">
-      <option value="1">1 · Youqian 宏帙</option><option value="2">2 · Han 瀚</option><option value="3">3 · Bocang 伯倉</option><option value="4">4 · Chao'an 朝安</option><option value="5">5 · Da 達</option><option value="6">6 · Jun 濬</option><option value="7">7 · Yaochen 堯臣</option><option value="8">8 · Sicong 思聰</option><option value="9">9 · Youlong 友龍</option><option value="10">10 · Zhenshou 真壽</option><option value="11">11 · Kanghui 康惠</option><option value="12">12 · Youren 有仁</option><option value="13">13 · Zongyu 宗裕</option><option value="14">14 · Yanjie 彥傑</option><option value="15">15 · Lun 綸</option><option value="16">16 · Songrun 松潤</option><option value="17">17 · Jing'an 景安</option><option value="18">18 · Chaojue 朝爵</option><option value="19">19 · Renbiao 仁表</option><option value="20">20 · Rujian 儒簡</option><option value="21">21 · Yinxiu 胤秀</option><option value="22">22 · Mengcai 孟采</option><option value="23">23 · Mingke 名客</option><option value="24">24 · Dayi 達義</option><option value="25">25 · Lechang 樂昌</option><option value="26">26 · Tangchuan 堂傳</option><option value="27">27 · Qifang 齊芳</option><option value="28">28 · Jixian 紀賢</option><option value="29">29 · Tam Pok Choi 璞才</option>
-      </select>
-    </div>
-    <div class="direct">
-      <button data-gen="1" aria-pressed="true" aria-controls="genealogy-record" >
-        <span class="small">Generation 1</span><span class="branch-title">Youqian</span>
-        <span class="alias">宏帙</span></button><button data-gen="2" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">Generation 2</span><span class="branch-title">Han</span>
-        <span class="alias">瀚</span></button><button data-gen="3" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">Generation 3</span><span class="branch-title">Bocang</span>
-        <span class="alias">伯倉</span></button><button data-gen="4" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">Generation 4</span><span class="branch-title">Chao'an</span>
-        <span class="alias">朝安</span></button><button data-gen="5" aria-pressed="false" aria-controls="genealogy-record" >
-        <span class="small">Generation 5</span><span class="branch-title">Da</span>
-        <span class="alias">達</span></button><button data-gen="6" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 6</span><span class="branch-title">Jun</span>
-        <span class="alias">濬</span></button><button data-gen="7" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 7</span><span class="branch-title">Yaochen</span>
-        <span class="alias">堯臣</span></button><button data-gen="8" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 8</span><span class="branch-title">Sicong</span>
-        <span class="alias">思聰</span></button><button data-gen="9" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 9</span><span class="branch-title">Youlong</span>
-        <span class="alias">友龍</span></button><button data-gen="10" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 10</span><span class="branch-title">Zhenshou</span>
-        <span class="alias">真壽</span></button><button data-gen="11" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 11</span><span class="branch-title">Kanghui</span>
-        <span class="alias">康惠</span></button><button data-gen="12" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 12</span><span class="branch-title">Youren</span>
-        <span class="alias">有仁</span></button><button data-gen="13" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 13</span><span class="branch-title">Zongyu</span>
-        <span class="alias">宗裕</span></button><button data-gen="14" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 14</span><span class="branch-title">Yanjie</span>
-        <span class="alias">彥傑</span></button><button data-gen="15" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 15</span><span class="branch-title">Lun</span>
-        <span class="alias">綸</span></button><button data-gen="16" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 16</span><span class="branch-title">Songrun</span>
-        <span class="alias">松潤</span></button><button data-gen="17" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 17</span><span class="branch-title">Jing'an</span>
-        <span class="alias">景安</span></button><button data-gen="18" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 18</span><span class="branch-title">Chaojue</span>
-        <span class="alias">朝爵</span></button><button data-gen="19" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 19</span><span class="branch-title">Renbiao</span>
-        <span class="alias">仁表</span></button><button data-gen="20" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 20</span><span class="branch-title">Rujian</span>
-        <span class="alias">儒簡</span></button><button data-gen="21" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 21</span><span class="branch-title">Yinxiu</span>
-        <span class="alias">胤秀</span></button><button data-gen="22" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 22</span><span class="branch-title">Mengcai</span>
-        <span class="alias">孟采</span></button><button data-gen="23" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 23</span><span class="branch-title">Mingke</span>
-        <span class="alias">名客</span></button><button data-gen="24" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 24</span><span class="branch-title">Dayi</span>
-        <span class="alias">達義</span></button><button data-gen="25" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 25</span><span class="branch-title">Lechang</span>
-        <span class="alias">樂昌</span></button><button data-gen="26" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 26</span><span class="branch-title">Tangchuan</span>
-        <span class="alias">堂傳</span></button><button data-gen="27" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 27</span><span class="branch-title">Qifang</span>
-        <span class="alias">齊芳</span></button><button data-gen="28" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 28</span><span class="branch-title">Jixian</span>
-        <span class="alias">紀賢</span></button><button data-gen="29" aria-pressed="false" aria-controls="genealogy-record" hidden>
-        <span class="small">Generation 29</span><span class="branch-title">Tam Pok Choi</span>
-        <span class="alias">璞才</span></button>
-    </div>
-    <div id="genealogy-record" class="reading" aria-live="polite" aria-atomic="true">
-    <div data-person="1" ><h3>Youqian · 宏帙</h3>
-      <p>Youqian’s formal name was Chongji (崇紀) and his style name was Hongzhi (宏帙). The register names Zhu (朱) as his wife’s surname and lists 2 sons.
-      The line continues through Han.</p></div><div data-person="2" hidden><h3>Han · 瀚</h3>
-      <p>His elder brother Hong held office in Guangzhou. This line continues through Han. The register names Guan (關) as his wife’s surname and lists one son.
-      The line continues through Bocang.</p></div><div data-person="3" hidden><h3>Bocang · 伯倉</h3>
-      <p> The register names Zhang (張) as his wife’s surname and lists 8 sons.
-      The line continues through Chao'an.</p></div><div data-person="4" hidden><h3>Chao'an · 朝安</h3>
-      <p> The register names Xu (徐) as his wife’s surname and lists 3 sons.
-      The line continues through Da.</p></div><div data-person="5" hidden><h3>Da · 達</h3>
-      <p> The register names He (何) as his wife’s surname and lists one son.
-      The line continues through Jun.</p></div><div data-person="6" hidden><h3>Jun · 濬</h3>
-      <p> The register names Li (黎) as his wife’s surname and lists 2 sons.
-      The line continues through Yaochen.</p></div><div data-person="7" hidden><h3>Yaochen · 堯臣</h3>
-      <p> The register names Chen (陳) as his wife’s surname and lists 5 sons.
-      The line continues through Sicong.</p></div><div data-person="8" hidden><h3>Sicong · 思聰</h3>
-      <p> The register names Guo (郭) as his wife’s surname and lists 2 sons.
-      The line continues through Youlong.</p></div><div data-person="9" hidden><h3>Youlong · 友龍</h3>
-      <p> The register names Zhang (張) as his wife’s surname and lists 3 sons.
-      The line continues through Zhenshou.</p></div><div data-person="10" hidden><h3>Zhenshou · 真壽</h3>
-      <p> The register names Chen (陳) as his wife’s surname and lists 3 sons.
-      The line continues through Kanghui.</p></div><div data-person="11" hidden><h3>Kanghui · 康惠</h3>
-      <p> The register names Xu (許) as his wife’s surname and lists 3 sons.
-      The line continues through Youren.</p></div><div data-person="12" hidden><h3>Youren · 有仁</h3>
-      <p> The register names Liang (梁) as his wife’s surname and lists 4 sons.
-      The line continues through Zongyu.</p></div><div data-person="13" hidden><h3>Zongyu · 宗裕</h3>
-      <p> The register names Chen (陳) as his wife’s surname and lists 2 sons.
-      The line continues through Yanjie.</p></div><div data-person="14" hidden><h3>Yanjie · 彥傑</h3>
-      <p> The register names Sen (森) as his wife’s surname and lists one son.
-      The line continues through Lun.</p></div><div data-person="15" hidden><h3>Lun · 綸</h3>
-      <p> The register names Zheng (鄭) as his wife’s surname and lists 4 sons.
-      The line continues through Songrun.</p></div><div data-person="16" hidden><h3>Songrun · 松潤</h3>
-      <p> The register names Lin (林) as his wife’s surname and lists 3 sons.
-      The line continues through Jing'an.</p></div><div data-person="17" hidden><h3>Jing'an · 景安</h3>
-      <p> The register names Chen (陳) as his wife’s surname and lists 4 sons.
-      The line continues through Chaojue.</p></div><div data-person="18" hidden><h3>Chaojue · 朝爵</h3>
-      <p> The register names Wu (伍) as his wife’s surname and lists one son.
-      The line continues through Renbiao.</p></div><div data-person="19" hidden><h3>Renbiao · 仁表</h3>
-      <p> The register names Kuang (鄺) as his wife’s surname and lists 3 sons.
-      The line continues through Rujian.</p></div><div data-person="20" hidden><h3>Rujian · 儒簡</h3>
-      <p>His name lives on in the Yekon Association in America. The register names Zhang (張) as his wife’s surname and lists one son.
-      The line continues through Yinxiu.</p></div><div data-person="21" hidden><h3>Yinxiu · 胤秀</h3>
-      <p> The register names Yu (余) as his wife’s surname and lists 3 sons.
-      The line continues through Mengcai.</p></div><div data-person="22" hidden><h3>Mengcai · 孟采</h3>
-      <p> The register names Zheng (鄭), Wu (伍), Guan (關) as his wives’ surnames and lists 2 sons.
-      The line continues through Mingke.</p></div><div data-person="23" hidden><h3>Mingke · 名客</h3>
-      <p> The register names Liang (梁) as his wife’s surname and lists 5 sons.
-      The line continues through Dayi.</p></div><div data-person="24" hidden><h3>Dayi · 達義</h3>
-      <p> The register names Ma (馬) as his wife’s surname and lists 3 sons.
-      The line continues through Lechang.</p></div><div data-person="25" hidden><h3>Lechang · 樂昌</h3>
-      <p> The register names Yu (余) as his wife’s surname and lists 4 sons.
-      The line continues through Tangchuan.</p></div><div data-person="26" hidden><h3>Tangchuan · 堂傳</h3>
-      <p>His formal name was Faxiang (發祥). The register names Liang (梁) as his wife’s surname and lists 4 sons.
-      The line continues through Qifang.</p></div><div data-person="27" hidden><h3>Qifang · 齊芳</h3>
-      <p> The register names Deng (鄧) as his wife’s surname and lists 5 sons.
-      The line continues through Jixian.</p></div><div data-person="28" hidden><h3>Jixian · 紀賢</h3>
-      <p> The register names Situ (司徒) as his wife’s surname and lists 2 sons.
-      The line continues through Tam Pok Choi.</p></div><div data-person="29" hidden><h3>Tam Pok Choi · 璞才</h3>
-      <p>The register also calls him Pucai. His sons form the six branches. The register names Yu (余), Gan (甘) as his wives’ surnames and lists 6 sons.
-      </p></div>
-    </div>
-    <div class="pager"><button class="text-btn prev" id="prev" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Earlier</button>
-    <span id="gen-range">1–5 / 29</span>
-    <button class="text-btn" id="next">Later<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
-  </div>
     </div>
   </section>
   <section id="poem">

@@ -8,7 +8,7 @@ An illustrated family history with a timeline, a 29-generation Guangdong genealo
 
 ## Editing
 
-- Edit historical entries in `src/history.mjs` and page text in `src/build.mjs`. Keep the two languages aligned.
+- Edit historical entries in `src/history.mjs` and page text in `src/build.mjs` and `src/tree.mjs`. Keep the two languages aligned.
 - Run `node src/build.mjs` from the repository root to regenerate `index.html` and `zh.html`. No npm dependencies are needed.
 - Use `node --check app.js` to check the interaction script. To preview both languages, open `index.html` or serve this folder locally.
 - GitHub Pages serves the root of the main branch. Commit both generated pages along with any changes to their sources.
@@ -19,6 +19,6 @@ All repository contents are public. Keep living relatives’ names, private fami
 
 The Sources section describes the family papers behind the site. The English family translations informed both editions. The Chinese text is a modern retelling in Traditional Chinese.
 
-The four illustrations were created for this site with OpenAI image generation. They are artistic interpretations. The site serves all assets locally.
+The six illustrations were created for this site with OpenAI image generation. They are artistic interpretations. The site serves all assets locally.
 
 Newsreader, DM Sans and a subset of Noto Serif TC are distributed under the SIL Open Font License. See the license files in `assets/fonts`. The seal is based on the Noto Serif TC glyph for 譚. If you add more characters, refresh the character subset or use a full Traditional Chinese font.
