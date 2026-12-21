@@ -15,9 +15,9 @@
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="tree.css">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="tree.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">跳至正文</a>
@@ -74,15 +74,700 @@
     <div class="wrap block">
       <div class="section-head">
       <h2>家族世系<span lang="en">Family tree</span></h2>
-      <div class="gen-picker">
-        <button id="prev" aria-label="上一代"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-        <select id="jump" aria-label="選擇世代">
-          <option value="1" >第 1 世 · 有虔</option><option value="2" >第 2 世 · 瀚</option><option value="3" >第 3 世 · 伯倉</option><option value="4" >第 4 世 · 朝安</option><option value="5" >第 5 世 · 達</option><option value="6" >第 6 世 · 濬</option><option value="7" >第 7 世 · 堯臣</option><option value="8" >第 8 世 · 思聰</option><option value="9" >第 9 世 · 友龍</option><option value="10" >第 10 世 · 真壽</option><option value="11" >第 11 世 · 康惠</option><option value="12" >第 12 世 · 有仁</option><option value="13" >第 13 世 · 宗裕</option><option value="14" >第 14 世 · 彥傑</option><option value="15" >第 15 世 · 綸</option><option value="16" >第 16 世 · 松潤</option><option value="17" >第 17 世 · 景安</option><option value="18" >第 18 世 · 朝爵</option><option value="19" >第 19 世 · 仁表</option><option value="20" >第 20 世 · 儒簡</option><option value="21" >第 21 世 · 胤秀</option><option value="22" >第 22 世 · 孟采</option><option value="23" >第 23 世 · 名客</option><option value="24" >第 24 世 · 達義</option><option value="25" >第 25 世 · 樂昌</option><option value="26" >第 26 世 · 堂傳</option><option value="27" >第 27 世 · 齊芳</option><option value="28" >第 28 世 · 紀賢</option><option value="29" selected>第 29 世 · 譚璞才</option>
-        </select>
-        <button id="next" aria-label="下一代" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-      </div>
+      <div class="line-key"><span>本支世系</span><span>其他兒子</span></div>
     </div>
-    <p class="intro">點選樹上的名字查看族譜記錄，沿著樹根上溯廣東譚氏二十九代世系。</p>
+    <p class="intro">沿著綠線從有虔公往下看，一路可見璞才公與他的六個兒子。點選名字，查看這一家的族譜記錄。</p>
+    <div class="tree-nav">
+      <button class="end-jump" data-to="1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>第一世</button>
+      <div class="gen-picker">
+        <button id="tree-prev" aria-label="往上一代"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
+        <select id="tree-jump" aria-label="跳至指定世代">
+          <option value="1">第 1 世 · 有虔</option><option value="2">第 2 世 · 瀚</option><option value="3">第 3 世 · 伯倉</option><option value="4">第 4 世 · 朝安</option><option value="5">第 5 世 · 達</option><option value="6">第 6 世 · 濬</option><option value="7">第 7 世 · 堯臣</option><option value="8">第 8 世 · 思聰</option><option value="9">第 9 世 · 友龍</option><option value="10">第 10 世 · 真壽</option><option value="11">第 11 世 · 康惠</option><option value="12">第 12 世 · 有仁</option><option value="13">第 13 世 · 宗裕</option><option value="14">第 14 世 · 彥傑</option><option value="15">第 15 世 · 綸</option><option value="16">第 16 世 · 松潤</option><option value="17">第 17 世 · 景安</option><option value="18">第 18 世 · 朝爵</option><option value="19">第 19 世 · 仁表</option><option value="20">第 20 世 · 儒簡</option><option value="21">第 21 世 · 胤秀</option><option value="22">第 22 世 · 孟采</option><option value="23">第 23 世 · 名客</option><option value="24">第 24 世 · 達義</option><option value="25">第 25 世 · 樂昌</option><option value="26">第 26 世 · 堂傳</option><option value="27">第 27 世 · 齊芳</option><option value="28">第 28 世 · 紀賢</option><option value="29">第 29 世 · 譚璞才</option><option value="30">第 30 世 · 六房分支</option>
+        </select>
+        <button id="tree-next" aria-label="往下一代"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
+      </div>
+      <button class="end-jump" data-to="30">六房分支<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
+    </div>
+    <div class="chart">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="lineage">
+        <svg class="links" aria-hidden="true"></svg>
+        <div class="line-row" data-row="1" role="group" aria-label="第 1 世">
+      <span class="line-index" aria-hidden="true">第 1 世</span>
+      <button class="relative direct" data-g="1" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 1 世</span>
+
+      <span>有虔</span><span lang="en">Youqian</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="2" role="group" aria-label="第 2 世">
+      <span class="line-index" aria-hidden="true">第 2 世</span>
+      <button class="relative direct" data-g="2" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 2 世</span>
+
+      <span>瀚</span><span lang="en">Han</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"><button class="relative offshoot" data-g="1" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>洪</span><span lang="en">Hong</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="3" role="group" aria-label="第 3 世">
+      <span class="line-index" aria-hidden="true">第 3 世</span>
+      <button class="relative direct" data-g="3" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 3 世</span>
+
+      <span>伯倉</span><span lang="en">Bocang</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="4" role="group" aria-label="第 4 世">
+      <span class="line-index" aria-hidden="true">第 4 世</span>
+      <button class="relative direct" data-g="4" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 4 世</span>
+
+      <span>朝安</span><span lang="en">Chao'an</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="3" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝玫</span><span lang="en">Chaomei</span>
+    </button><button class="relative offshoot" data-g="3" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝端</span><span lang="en">Chaoduan</span>
+    </button><button class="relative offshoot" data-g="3" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝佐</span><span lang="en">Chaozuo</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="3" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝聖</span><span lang="en">Chaosheng</span>
+    </button><button class="relative offshoot" data-g="3" data-son="6" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝用</span><span lang="en">Chaoyong</span>
+    </button><button class="relative offshoot" data-g="3" data-son="7" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝貴</span><span lang="en">Chaogui</span>
+    </button><button class="relative offshoot" data-g="3" data-son="8" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝靜</span><span lang="en">Chaojing</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="5" role="group" aria-label="第 5 世">
+      <span class="line-index" aria-hidden="true">第 5 世</span>
+      <button class="relative direct" data-g="5" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 5 世</span>
+
+      <span>達</span><span lang="en">Da</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="4" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>遠</span><span lang="en">Yuan</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="4" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>逵</span><span lang="en">Kui</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="6" role="group" aria-label="第 6 世">
+      <span class="line-index" aria-hidden="true">第 6 世</span>
+      <button class="relative direct" data-g="6" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 6 世</span>
+
+      <span>濬</span><span lang="en">Jun</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="7" role="group" aria-label="第 7 世">
+      <span class="line-index" aria-hidden="true">第 7 世</span>
+      <button class="relative direct" data-g="7" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 7 世</span>
+
+      <span>堯臣</span><span lang="en">Yaochen</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="6" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>舜臣</span><span lang="en">Shunchen</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="8" role="group" aria-label="第 8 世">
+      <span class="line-index" aria-hidden="true">第 8 世</span>
+      <button class="relative direct" data-g="8" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 8 世</span>
+
+      <span>思聰</span><span lang="en">Sicong</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="7" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>思誠</span><span lang="en">Sicheng</span>
+    </button><button class="relative offshoot" data-g="7" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>思衝</span><span lang="en">Sichong</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="7" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>思忠</span><span lang="en">Sizhong</span>
+    </button><button class="relative offshoot" data-g="7" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>思明</span><span lang="en">Siming</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="9" role="group" aria-label="第 9 世">
+      <span class="line-index" aria-hidden="true">第 9 世</span>
+      <button class="relative direct" data-g="9" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 9 世</span>
+
+      <span>友龍</span><span lang="en">Youlong</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="8" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>仕龍</span><span lang="en">Shilong</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="10" role="group" aria-label="第 10 世">
+      <span class="line-index" aria-hidden="true">第 10 世</span>
+      <button class="relative direct" data-g="10" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 10 世</span>
+
+      <span>真壽</span><span lang="en">Zhenshou</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="9" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>帝壽</span><span lang="en">Dishou</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="9" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>斌</span><span lang="en">Bin</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="11" role="group" aria-label="第 11 世">
+      <span class="line-index" aria-hidden="true">第 11 世</span>
+      <button class="relative direct" data-g="11" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 11 世</span>
+
+      <span>康惠</span><span lang="en">Kanghui</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="10" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>康弼</span><span lang="en">Kangbi</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="10" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>用和</span><span lang="en">Yonghe</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="12" role="group" aria-label="第 12 世">
+      <span class="line-index" aria-hidden="true">第 12 世</span>
+      <button class="relative direct" data-g="12" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 12 世</span>
+
+      <span>有仁</span><span lang="en">Youren</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="11" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>有忠</span><span lang="en">Youzhong</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="11" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>有信</span><span lang="en">Youxin</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="13" role="group" aria-label="第 13 世">
+      <span class="line-index" aria-hidden="true">第 13 世</span>
+      <button class="relative direct" data-g="13" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 13 世</span>
+
+      <span>宗裕</span><span lang="en">Zongyu</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="12" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>光祖</span><span lang="en">Guangzu</span>
+    </button><button class="relative offshoot" data-g="12" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>孟卿</span><span lang="en">Mengqing</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="12" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>永昌</span><span lang="en">Yongchang</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="14" role="group" aria-label="第 14 世">
+      <span class="line-index" aria-hidden="true">第 14 世</span>
+      <button class="relative direct" data-g="14" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 14 世</span>
+
+      <span>彥傑</span><span lang="en">Yanjie</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"><button class="relative offshoot" data-g="13" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>彥英</span><span lang="en">Yanying</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="15" role="group" aria-label="第 15 世">
+      <span class="line-index" aria-hidden="true">第 15 世</span>
+      <button class="relative direct" data-g="15" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 15 世</span>
+
+      <span>綸</span><span lang="en">Lun</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="16" role="group" aria-label="第 16 世">
+      <span class="line-index" aria-hidden="true">第 16 世</span>
+      <button class="relative direct" data-g="16" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 16 世</span>
+
+      <span>松潤</span><span lang="en">Songrun</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="15" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>松養</span><span lang="en">Songyang</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="15" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>松生</span><span lang="en">Songsheng</span>
+    </button><button class="relative offshoot" data-g="15" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>松澤</span><span lang="en">Songze</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="17" role="group" aria-label="第 17 世">
+      <span class="line-index" aria-hidden="true">第 17 世</span>
+      <button class="relative direct" data-g="17" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 17 世</span>
+
+      <span>景安</span><span lang="en">Jing'an</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="16" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>景才</span><span lang="en">Jingcai</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="16" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>景富</span><span lang="en">Jingfu</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="18" role="group" aria-label="第 18 世">
+      <span class="line-index" aria-hidden="true">第 18 世</span>
+      <button class="relative direct" data-g="18" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 18 世</span>
+
+      <span>朝爵</span><span lang="en">Chaojue</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="17" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝相</span><span lang="en">Chaoxiang</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="17" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝任</span><span lang="en">Chaoren</span>
+    </button><button class="relative offshoot" data-g="17" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>朝瑞</span><span lang="en">Chaorui</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="19" role="group" aria-label="第 19 世">
+      <span class="line-index" aria-hidden="true">第 19 世</span>
+      <button class="relative direct" data-g="19" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 19 世</span>
+
+      <span>仁表</span><span lang="en">Renbiao</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="20" role="group" aria-label="第 20 世">
+      <span class="line-index" aria-hidden="true">第 20 世</span>
+      <button class="relative direct" data-g="20" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 20 世</span>
+
+      <span>儒簡</span><span lang="en">Rujian</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="19" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>儒价</span><span lang="en">Rujia</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="19" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>儒瀚</span><span lang="en">Ruhan</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="21" role="group" aria-label="第 21 世">
+      <span class="line-index" aria-hidden="true">第 21 世</span>
+      <button class="relative direct" data-g="21" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 21 世</span>
+
+      <span>胤秀</span><span lang="en">Yinxiu</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="22" role="group" aria-label="第 22 世">
+      <span class="line-index" aria-hidden="true">第 22 世</span>
+      <button class="relative direct" data-g="22" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 22 世</span>
+
+      <span>孟采</span><span lang="en">Mengcai</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="21" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>孟元</span><span lang="en">Mengyuan</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="21" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>孟卿</span><span lang="en">Mengqing</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="23" role="group" aria-label="第 23 世">
+      <span class="line-index" aria-hidden="true">第 23 世</span>
+      <button class="relative direct" data-g="23" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 23 世</span>
+
+      <span>名客</span><span lang="en">Mingke</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="22" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>廓客</span><span lang="en">Kuoke</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="24" role="group" aria-label="第 24 世">
+      <span class="line-index" aria-hidden="true">第 24 世</span>
+      <button class="relative direct" data-g="24" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 24 世</span>
+
+      <span>達義</span><span lang="en">Dayi</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="23" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>達仁</span><span lang="en">Daren</span>
+    </button><button class="relative offshoot" data-g="23" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>達禮</span><span lang="en">Dali</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="23" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>達智</span><span lang="en">Dazhi</span>
+    </button><button class="relative offshoot" data-g="23" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>達信</span><span lang="en">Daxin</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="25" role="group" aria-label="第 25 世">
+      <span class="line-index" aria-hidden="true">第 25 世</span>
+      <button class="relative direct" data-g="25" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 25 世</span>
+
+      <span>樂昌</span><span lang="en">Lechang</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="24" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>榮昌</span><span lang="en">Rongchang</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="24" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>會昌</span><span lang="en">Huichang</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="26" role="group" aria-label="第 26 世">
+      <span class="line-index" aria-hidden="true">第 26 世</span>
+      <button class="relative direct" data-g="26" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 26 世</span>
+
+      <span>堂傳</span><span lang="en">Tangchuan</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="25" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>金傳</span><span lang="en">Jinchuan</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="25" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>玉傳</span><span lang="en">Yuchuan</span>
+    </button><button class="relative offshoot" data-g="25" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>滿傳</span><span lang="en">Manchuan</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="27" role="group" aria-label="第 27 世">
+      <span class="line-index" aria-hidden="true">第 27 世</span>
+      <button class="relative direct" data-g="27" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 27 世</span>
+
+      <span>齊芳</span><span lang="en">Qifang</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="26" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>亮芳</span><span lang="en">Liangfang</span>
+    </button><button class="relative offshoot" data-g="26" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>亨芳</span><span lang="en">Hengfang</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="26" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>長芳</span><span lang="en">Changfang</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="28" role="group" aria-label="第 28 世">
+      <span class="line-index" aria-hidden="true">第 28 世</span>
+      <button class="relative direct" data-g="28" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 28 世</span>
+
+      <span>紀賢</span><span lang="en">Jixian</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="27" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>統賢</span><span lang="en">Tongxian</span>
+    </button><button class="relative offshoot" data-g="27" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>結賢</span><span lang="en">Jiexian</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="27" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>總賢</span><span lang="en">Zongxian</span>
+    </button><button class="relative offshoot" data-g="27" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>綏賢</span><span lang="en">Suixian</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="29" role="group" aria-label="第 29 世">
+      <span class="line-index" aria-hidden="true">第 29 世</span>
+      <button class="relative direct" data-g="29" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">第 29 世</span>
+
+      <span>譚璞才</span><span lang="en">Tam Pok Choi</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="28" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>瓊才</span><span lang="en">Qiongcai</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row terminal" data-row="30" role="group" aria-label="第 30 世 · 六房分支">
+    <span class="line-index" aria-hidden="true">第 30 世</span>
+    <div class="six-sons"><button class="relative offshoot" data-g="29" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">長子</span>
+      <span>興能</span><span lang="en">Hom</span>
+    </button><button class="relative offshoot" data-g="29" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">次子</span>
+      <span>二房</span><span lang="en">Tom</span>
+    </button><button class="relative offshoot" data-g="29" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">三子</span>
+      <span>三房</span><span lang="en">Third branch</span>
+    </button><button class="relative offshoot" data-g="29" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">四子</span>
+      <span>喬松</span><span lang="en">Tom Wong</span>
+    </button><button class="relative offshoot" data-g="29" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">五子</span>
+      <span>五房</span><span lang="en">Fifth branch</span>
+    </button><button class="relative offshoot" data-g="29" data-son="6" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">六子</span>
+      <span>六房</span><span lang="en">George Tam</span>
+    </button></div>
+  </div>
+      </div>
+      <div class="map-rail" aria-hidden="true"><div class="tree-map"><button type="button" tabindex="-1" data-to="1" title="第 1 世 · 有虔" aria-label="第 1 世 · 有虔">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>1</span>
+    </button><button type="button" tabindex="-1" data-to="2" title="第 2 世 · 瀚" aria-label="第 2 世 · 瀚">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>2</span>
+    </button><button type="button" tabindex="-1" data-to="3" title="第 3 世 · 伯倉" aria-label="第 3 世 · 伯倉">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>3</span>
+    </button><button type="button" tabindex="-1" data-to="4" title="第 4 世 · 朝安" aria-label="第 4 世 · 朝安">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -30 0"/><circle cx="-30" r="2.4"/><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path d="M0 -12 Q0 -5 30 0"/><circle cx="30" r="2.4"/><path d="M0 -12 Q0 -5 40 0"/><circle cx="40" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>4</span>
+    </button><button type="button" tabindex="-1" data-to="5" title="第 5 世 · 達" aria-label="第 5 世 · 達">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>5</span>
+    </button><button type="button" tabindex="-1" data-to="6" title="第 6 世 · 濬" aria-label="第 6 世 · 濬">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>6</span>
+    </button><button type="button" tabindex="-1" data-to="7" title="第 7 世 · 堯臣" aria-label="第 7 世 · 堯臣">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>7</span>
+    </button><button type="button" tabindex="-1" data-to="8" title="第 8 世 · 思聰" aria-label="第 8 世 · 思聰">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>8</span>
+    </button><button type="button" tabindex="-1" data-to="9" title="第 9 世 · 友龍" aria-label="第 9 世 · 友龍">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>9</span>
+    </button><button type="button" tabindex="-1" data-to="10" title="第 10 世 · 真壽" aria-label="第 10 世 · 真壽">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>10</span>
+    </button><button type="button" tabindex="-1" data-to="11" title="第 11 世 · 康惠" aria-label="第 11 世 · 康惠">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>11</span>
+    </button><button type="button" tabindex="-1" data-to="12" title="第 12 世 · 有仁" aria-label="第 12 世 · 有仁">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>12</span>
+    </button><button type="button" tabindex="-1" data-to="13" title="第 13 世 · 宗裕" aria-label="第 13 世 · 宗裕">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>13</span>
+    </button><button type="button" tabindex="-1" data-to="14" title="第 14 世 · 彥傑" aria-label="第 14 世 · 彥傑">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>14</span>
+    </button><button type="button" tabindex="-1" data-to="15" title="第 15 世 · 綸" aria-label="第 15 世 · 綸">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>15</span>
+    </button><button type="button" tabindex="-1" data-to="16" title="第 16 世 · 松潤" aria-label="第 16 世 · 松潤">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>16</span>
+    </button><button type="button" tabindex="-1" data-to="17" title="第 17 世 · 景安" aria-label="第 17 世 · 景安">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>17</span>
+    </button><button type="button" tabindex="-1" data-to="18" title="第 18 世 · 朝爵" aria-label="第 18 世 · 朝爵">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>18</span>
+    </button><button type="button" tabindex="-1" data-to="19" title="第 19 世 · 仁表" aria-label="第 19 世 · 仁表">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>19</span>
+    </button><button type="button" tabindex="-1" data-to="20" title="第 20 世 · 儒簡" aria-label="第 20 世 · 儒簡">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>20</span>
+    </button><button type="button" tabindex="-1" data-to="21" title="第 21 世 · 胤秀" aria-label="第 21 世 · 胤秀">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>21</span>
+    </button><button type="button" tabindex="-1" data-to="22" title="第 22 世 · 孟采" aria-label="第 22 世 · 孟采">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>22</span>
+    </button><button type="button" tabindex="-1" data-to="23" title="第 23 世 · 名客" aria-label="第 23 世 · 名客">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>23</span>
+    </button><button type="button" tabindex="-1" data-to="24" title="第 24 世 · 達義" aria-label="第 24 世 · 達義">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>24</span>
+    </button><button type="button" tabindex="-1" data-to="25" title="第 25 世 · 樂昌" aria-label="第 25 世 · 樂昌">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>25</span>
+    </button><button type="button" tabindex="-1" data-to="26" title="第 26 世 · 堂傳" aria-label="第 26 世 · 堂傳">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>26</span>
+    </button><button type="button" tabindex="-1" data-to="27" title="第 27 世 · 齊芳" aria-label="第 27 世 · 齊芳">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>27</span>
+    </button><button type="button" tabindex="-1" data-to="28" title="第 28 世 · 紀賢" aria-label="第 28 世 · 紀賢">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>28</span>
+    </button><button type="button" tabindex="-1" data-to="29" title="第 29 世 · 譚璞才" aria-label="第 29 世 · 譚璞才">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>29</span>
+    </button><button type="button" tabindex="-1" data-to="30" title="第 30 世 · 六房分支" aria-label="第 30 世 · 六房分支">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -30 0"/><circle cx="-30" r="2.4"/><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path d="M0 -12 Q0 -5 30 0"/><circle cx="30" r="2.4"/></svg>
+      <span>30</span>
+    </button></div></div>
+    </div>
+
+    <dialog id="family-dialog" aria-label="家庭記錄">
+      <div class="timeline-bar">
+        <div class="gen-picker">
+          <button id="prev" aria-label="上一代"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          <select id="jump" aria-label="選擇世代">
+            <option value="1" >第 1 世 · 有虔</option><option value="2" >第 2 世 · 瀚</option><option value="3" >第 3 世 · 伯倉</option><option value="4" >第 4 世 · 朝安</option><option value="5" >第 5 世 · 達</option><option value="6" >第 6 世 · 濬</option><option value="7" >第 7 世 · 堯臣</option><option value="8" >第 8 世 · 思聰</option><option value="9" >第 9 世 · 友龍</option><option value="10" >第 10 世 · 真壽</option><option value="11" >第 11 世 · 康惠</option><option value="12" >第 12 世 · 有仁</option><option value="13" >第 13 世 · 宗裕</option><option value="14" >第 14 世 · 彥傑</option><option value="15" >第 15 世 · 綸</option><option value="16" >第 16 世 · 松潤</option><option value="17" >第 17 世 · 景安</option><option value="18" >第 18 世 · 朝爵</option><option value="19" >第 19 世 · 仁表</option><option value="20" >第 20 世 · 儒簡</option><option value="21" >第 21 世 · 胤秀</option><option value="22" >第 22 世 · 孟采</option><option value="23" >第 23 世 · 名客</option><option value="24" >第 24 世 · 達義</option><option value="25" >第 25 世 · 樂昌</option><option value="26" >第 26 世 · 堂傳</option><option value="27" >第 27 世 · 齊芳</option><option value="28" >第 28 世 · 紀賢</option><option value="29" selected>第 29 世 · 譚璞才</option>
+          </select>
+          <button id="next" aria-label="下一代" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <button class="close" id="family-close" aria-label="返回世系全圖" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
     <div class="grove">
       <div class="painting" role="group" aria-label="父子世系">
         <picture><source media="(max-width: 700px)" srcset="assets/tree-mobile.webp"><img src="assets/tree.webp" alt="" width="1774" height="887" loading="lazy"></picture>
@@ -1159,9 +1844,11 @@
         <div class="kin-actions">
           <button id="follow" hidden>下溯至 <span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
           <button id="six"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4"/></svg>六房分支</button>
+          <a id="family-language" href="index.html" lang="en"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20"/></svg>English</a>
         </div>
       </div>
     </div>
+    </dialog>
     </div>
   </section>
   <section id="poem">

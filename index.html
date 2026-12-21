@@ -15,9 +15,9 @@
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="tree.css">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="tree.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -74,15 +74,700 @@
     <div class="wrap block">
       <div class="section-head">
       <h2>Family tree<span lang="zh-Hant">家族世系</span></h2>
-      <div class="gen-picker">
-        <button id="prev" aria-label="Previous generation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-        <select id="jump" aria-label="Choose a generation">
-          <option value="1" >Generation 1 · Youqian</option><option value="2" >Generation 2 · Han</option><option value="3" >Generation 3 · Bocang</option><option value="4" >Generation 4 · Chao'an</option><option value="5" >Generation 5 · Da</option><option value="6" >Generation 6 · Jun</option><option value="7" >Generation 7 · Yaochen</option><option value="8" >Generation 8 · Sicong</option><option value="9" >Generation 9 · Youlong</option><option value="10" >Generation 10 · Zhenshou</option><option value="11" >Generation 11 · Kanghui</option><option value="12" >Generation 12 · Youren</option><option value="13" >Generation 13 · Zongyu</option><option value="14" >Generation 14 · Yanjie</option><option value="15" >Generation 15 · Lun</option><option value="16" >Generation 16 · Songrun</option><option value="17" >Generation 17 · Jing'an</option><option value="18" >Generation 18 · Chaojue</option><option value="19" >Generation 19 · Renbiao</option><option value="20" >Generation 20 · Rujian</option><option value="21" >Generation 21 · Yinxiu</option><option value="22" >Generation 22 · Mengcai</option><option value="23" >Generation 23 · Mingke</option><option value="24" >Generation 24 · Dayi</option><option value="25" >Generation 25 · Lechang</option><option value="26" >Generation 26 · Tangchuan</option><option value="27" >Generation 27 · Qifang</option><option value="28" >Generation 28 · Jixian</option><option value="29" selected>Generation 29 · Tam Pok Choi</option>
-        </select>
-        <button id="next" aria-label="Next generation" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-      </div>
+      <div class="line-key"><span>Direct line</span><span>Other sons</span></div>
     </div>
-    <p class="intro">Select a name to read its record. Start at the roots to trace the family back through 29 generations.</p>
+    <p class="intro">Follow the green line from Youqian to Tam Pok Choi and his six sons. Select any name to see the family.</p>
+    <div class="tree-nav">
+      <button class="end-jump" data-to="1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>First generation</button>
+      <div class="gen-picker">
+        <button id="tree-prev" aria-label="Go up one generation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
+        <select id="tree-jump" aria-label="Jump to a generation">
+          <option value="1">Gen. 1 · Youqian</option><option value="2">Gen. 2 · Han</option><option value="3">Gen. 3 · Bocang</option><option value="4">Gen. 4 · Chao'an</option><option value="5">Gen. 5 · Da</option><option value="6">Gen. 6 · Jun</option><option value="7">Gen. 7 · Yaochen</option><option value="8">Gen. 8 · Sicong</option><option value="9">Gen. 9 · Youlong</option><option value="10">Gen. 10 · Zhenshou</option><option value="11">Gen. 11 · Kanghui</option><option value="12">Gen. 12 · Youren</option><option value="13">Gen. 13 · Zongyu</option><option value="14">Gen. 14 · Yanjie</option><option value="15">Gen. 15 · Lun</option><option value="16">Gen. 16 · Songrun</option><option value="17">Gen. 17 · Jing'an</option><option value="18">Gen. 18 · Chaojue</option><option value="19">Gen. 19 · Renbiao</option><option value="20">Gen. 20 · Rujian</option><option value="21">Gen. 21 · Yinxiu</option><option value="22">Gen. 22 · Mengcai</option><option value="23">Gen. 23 · Mingke</option><option value="24">Gen. 24 · Dayi</option><option value="25">Gen. 25 · Lechang</option><option value="26">Gen. 26 · Tangchuan</option><option value="27">Gen. 27 · Qifang</option><option value="28">Gen. 28 · Jixian</option><option value="29">Gen. 29 · Tam Pok Choi</option><option value="30">Gen. 30 · Six branches</option>
+        </select>
+        <button id="tree-next" aria-label="Go down one generation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
+      </div>
+      <button class="end-jump" data-to="30">Six branches<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
+    </div>
+    <div class="chart">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="lineage">
+        <svg class="links" aria-hidden="true"></svg>
+        <div class="line-row" data-row="1" role="group" aria-label="Generation 1">
+      <span class="line-index" aria-hidden="true">Gen. 1</span>
+      <button class="relative direct" data-g="1" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 1</span>
+
+      <span>Youqian</span><span lang="zh-Hant">有虔</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="2" role="group" aria-label="Generation 2">
+      <span class="line-index" aria-hidden="true">Gen. 2</span>
+      <button class="relative direct" data-g="2" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 2</span>
+
+      <span>Han</span><span lang="zh-Hant">瀚</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"><button class="relative offshoot" data-g="1" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Hong</span><span lang="zh-Hant">洪</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="3" role="group" aria-label="Generation 3">
+      <span class="line-index" aria-hidden="true">Gen. 3</span>
+      <button class="relative direct" data-g="3" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 3</span>
+
+      <span>Bocang</span><span lang="zh-Hant">伯倉</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="4" role="group" aria-label="Generation 4">
+      <span class="line-index" aria-hidden="true">Gen. 4</span>
+      <button class="relative direct" data-g="4" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 4</span>
+
+      <span>Chao'an</span><span lang="zh-Hant">朝安</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="3" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaomei</span><span lang="zh-Hant">朝玫</span>
+    </button><button class="relative offshoot" data-g="3" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaoduan</span><span lang="zh-Hant">朝端</span>
+    </button><button class="relative offshoot" data-g="3" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaozuo</span><span lang="zh-Hant">朝佐</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="3" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaosheng</span><span lang="zh-Hant">朝聖</span>
+    </button><button class="relative offshoot" data-g="3" data-son="6" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaoyong</span><span lang="zh-Hant">朝用</span>
+    </button><button class="relative offshoot" data-g="3" data-son="7" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaogui</span><span lang="zh-Hant">朝貴</span>
+    </button><button class="relative offshoot" data-g="3" data-son="8" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaojing</span><span lang="zh-Hant">朝靜</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="5" role="group" aria-label="Generation 5">
+      <span class="line-index" aria-hidden="true">Gen. 5</span>
+      <button class="relative direct" data-g="5" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 5</span>
+
+      <span>Da</span><span lang="zh-Hant">達</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="4" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Yuan</span><span lang="zh-Hant">遠</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="4" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Kui</span><span lang="zh-Hant">逵</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="6" role="group" aria-label="Generation 6">
+      <span class="line-index" aria-hidden="true">Gen. 6</span>
+      <button class="relative direct" data-g="6" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 6</span>
+
+      <span>Jun</span><span lang="zh-Hant">濬</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="7" role="group" aria-label="Generation 7">
+      <span class="line-index" aria-hidden="true">Gen. 7</span>
+      <button class="relative direct" data-g="7" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 7</span>
+
+      <span>Yaochen</span><span lang="zh-Hant">堯臣</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="6" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Shunchen</span><span lang="zh-Hant">舜臣</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="8" role="group" aria-label="Generation 8">
+      <span class="line-index" aria-hidden="true">Gen. 8</span>
+      <button class="relative direct" data-g="8" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 8</span>
+
+      <span>Sicong</span><span lang="zh-Hant">思聰</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="7" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Sicheng</span><span lang="zh-Hant">思誠</span>
+    </button><button class="relative offshoot" data-g="7" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Sichong</span><span lang="zh-Hant">思衝</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="7" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Sizhong</span><span lang="zh-Hant">思忠</span>
+    </button><button class="relative offshoot" data-g="7" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Siming</span><span lang="zh-Hant">思明</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="9" role="group" aria-label="Generation 9">
+      <span class="line-index" aria-hidden="true">Gen. 9</span>
+      <button class="relative direct" data-g="9" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 9</span>
+
+      <span>Youlong</span><span lang="zh-Hant">友龍</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="8" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Shilong</span><span lang="zh-Hant">仕龍</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="10" role="group" aria-label="Generation 10">
+      <span class="line-index" aria-hidden="true">Gen. 10</span>
+      <button class="relative direct" data-g="10" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 10</span>
+
+      <span>Zhenshou</span><span lang="zh-Hant">真壽</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="9" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Dishou</span><span lang="zh-Hant">帝壽</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="9" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Bin</span><span lang="zh-Hant">斌</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="11" role="group" aria-label="Generation 11">
+      <span class="line-index" aria-hidden="true">Gen. 11</span>
+      <button class="relative direct" data-g="11" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 11</span>
+
+      <span>Kanghui</span><span lang="zh-Hant">康惠</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="10" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Kangbi</span><span lang="zh-Hant">康弼</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="10" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Yonghe</span><span lang="zh-Hant">用和</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="12" role="group" aria-label="Generation 12">
+      <span class="line-index" aria-hidden="true">Gen. 12</span>
+      <button class="relative direct" data-g="12" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 12</span>
+
+      <span>Youren</span><span lang="zh-Hant">有仁</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="11" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Youzhong</span><span lang="zh-Hant">有忠</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="11" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Youxin</span><span lang="zh-Hant">有信</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="13" role="group" aria-label="Generation 13">
+      <span class="line-index" aria-hidden="true">Gen. 13</span>
+      <button class="relative direct" data-g="13" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 13</span>
+
+      <span>Zongyu</span><span lang="zh-Hant">宗裕</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="12" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Guangzu</span><span lang="zh-Hant">光祖</span>
+    </button><button class="relative offshoot" data-g="12" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Mengqing</span><span lang="zh-Hant">孟卿</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="12" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Yongchang</span><span lang="zh-Hant">永昌</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="14" role="group" aria-label="Generation 14">
+      <span class="line-index" aria-hidden="true">Gen. 14</span>
+      <button class="relative direct" data-g="14" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 14</span>
+
+      <span>Yanjie</span><span lang="zh-Hant">彥傑</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"><button class="relative offshoot" data-g="13" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Yanying</span><span lang="zh-Hant">彥英</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="15" role="group" aria-label="Generation 15">
+      <span class="line-index" aria-hidden="true">Gen. 15</span>
+      <button class="relative direct" data-g="15" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 15</span>
+
+      <span>Lun</span><span lang="zh-Hant">綸</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="16" role="group" aria-label="Generation 16">
+      <span class="line-index" aria-hidden="true">Gen. 16</span>
+      <button class="relative direct" data-g="16" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 16</span>
+
+      <span>Songrun</span><span lang="zh-Hant">松潤</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="15" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Songyang</span><span lang="zh-Hant">松養</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="15" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Songsheng</span><span lang="zh-Hant">松生</span>
+    </button><button class="relative offshoot" data-g="15" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Songze</span><span lang="zh-Hant">松澤</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="17" role="group" aria-label="Generation 17">
+      <span class="line-index" aria-hidden="true">Gen. 17</span>
+      <button class="relative direct" data-g="17" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 17</span>
+
+      <span>Jing'an</span><span lang="zh-Hant">景安</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="16" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Jingcai</span><span lang="zh-Hant">景才</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="16" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Jingfu</span><span lang="zh-Hant">景富</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="18" role="group" aria-label="Generation 18">
+      <span class="line-index" aria-hidden="true">Gen. 18</span>
+      <button class="relative direct" data-g="18" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 18</span>
+
+      <span>Chaojue</span><span lang="zh-Hant">朝爵</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="17" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaoxiang</span><span lang="zh-Hant">朝相</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="17" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaoren</span><span lang="zh-Hant">朝任</span>
+    </button><button class="relative offshoot" data-g="17" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Chaorui</span><span lang="zh-Hant">朝瑞</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="19" role="group" aria-label="Generation 19">
+      <span class="line-index" aria-hidden="true">Gen. 19</span>
+      <button class="relative direct" data-g="19" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 19</span>
+
+      <span>Renbiao</span><span lang="zh-Hant">仁表</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="20" role="group" aria-label="Generation 20">
+      <span class="line-index" aria-hidden="true">Gen. 20</span>
+      <button class="relative direct" data-g="20" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 20</span>
+
+      <span>Rujian</span><span lang="zh-Hant">儒簡</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="19" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Rujia</span><span lang="zh-Hant">儒价</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="19" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Ruhan</span><span lang="zh-Hant">儒瀚</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="21" role="group" aria-label="Generation 21">
+      <span class="line-index" aria-hidden="true">Gen. 21</span>
+      <button class="relative direct" data-g="21" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 21</span>
+
+      <span>Yinxiu</span><span lang="zh-Hant">胤秀</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="22" role="group" aria-label="Generation 22">
+      <span class="line-index" aria-hidden="true">Gen. 22</span>
+      <button class="relative direct" data-g="22" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 22</span>
+
+      <span>Mengcai</span><span lang="zh-Hant">孟采</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="21" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Mengyuan</span><span lang="zh-Hant">孟元</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="21" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Mengqing</span><span lang="zh-Hant">孟卿</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="23" role="group" aria-label="Generation 23">
+      <span class="line-index" aria-hidden="true">Gen. 23</span>
+      <button class="relative direct" data-g="23" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 23</span>
+
+      <span>Mingke</span><span lang="zh-Hant">名客</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="22" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Kuoke</span><span lang="zh-Hant">廓客</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row" data-row="24" role="group" aria-label="Generation 24">
+      <span class="line-index" aria-hidden="true">Gen. 24</span>
+      <button class="relative direct" data-g="24" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 24</span>
+
+      <span>Dayi</span><span lang="zh-Hant">達義</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="23" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Daren</span><span lang="zh-Hant">達仁</span>
+    </button><button class="relative offshoot" data-g="23" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Dali</span><span lang="zh-Hant">達禮</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="23" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Dazhi</span><span lang="zh-Hant">達智</span>
+    </button><button class="relative offshoot" data-g="23" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Daxin</span><span lang="zh-Hant">達信</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="25" role="group" aria-label="Generation 25">
+      <span class="line-index" aria-hidden="true">Gen. 25</span>
+      <button class="relative direct" data-g="25" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 25</span>
+
+      <span>Lechang</span><span lang="zh-Hant">樂昌</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="24" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Rongchang</span><span lang="zh-Hant">榮昌</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="24" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Huichang</span><span lang="zh-Hant">會昌</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="26" role="group" aria-label="Generation 26">
+      <span class="line-index" aria-hidden="true">Gen. 26</span>
+      <button class="relative direct" data-g="26" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 26</span>
+
+      <span>Tangchuan</span><span lang="zh-Hant">堂傳</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="25" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Jinchuan</span><span lang="zh-Hant">金傳</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="25" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Yuchuan</span><span lang="zh-Hant">玉傳</span>
+    </button><button class="relative offshoot" data-g="25" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Manchuan</span><span lang="zh-Hant">滿傳</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="27" role="group" aria-label="Generation 27">
+      <span class="line-index" aria-hidden="true">Gen. 27</span>
+      <button class="relative direct" data-g="27" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 27</span>
+
+      <span>Qifang</span><span lang="zh-Hant">齊芳</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="26" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Liangfang</span><span lang="zh-Hant">亮芳</span>
+    </button><button class="relative offshoot" data-g="26" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Hengfang</span><span lang="zh-Hant">亨芳</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="26" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Changfang</span><span lang="zh-Hant">長芳</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="28" role="group" aria-label="Generation 28">
+      <span class="line-index" aria-hidden="true">Gen. 28</span>
+      <button class="relative direct" data-g="28" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 28</span>
+
+      <span>Jixian</span><span lang="zh-Hant">紀賢</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="27" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Tongxian</span><span lang="zh-Hant">統賢</span>
+    </button><button class="relative offshoot" data-g="27" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Jiexian</span><span lang="zh-Hant">結賢</span>
+    </button></div>
+        <div class="wing east"><button class="relative offshoot" data-g="27" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Zongxian</span><span lang="zh-Hant">總賢</span>
+    </button><button class="relative offshoot" data-g="27" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Suixian</span><span lang="zh-Hant">綏賢</span>
+    </button></div>
+      </div>
+    </div><div class="line-row" data-row="29" role="group" aria-label="Generation 29">
+      <span class="line-index" aria-hidden="true">Gen. 29</span>
+      <button class="relative direct" data-g="29" data-son="0" aria-haspopup="dialog" aria-controls="family-dialog">
+      <span class="mobile-generation">Gen. 29</span>
+
+      <span>Tam Pok Choi</span><span lang="zh-Hant">譚璞才</span>
+    </button>
+      <div class="offshoots">
+        <div class="wing west"><button class="relative offshoot" data-g="28" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+
+      <span>Qiongcai</span><span lang="zh-Hant">瓊才</span>
+    </button></div>
+        <div class="wing east"></div>
+      </div>
+    </div><div class="line-row terminal" data-row="30" role="group" aria-label="Generation 30 · Six branches">
+    <span class="line-index" aria-hidden="true">Gen. 30</span>
+    <div class="six-sons"><button class="relative offshoot" data-g="29" data-son="1" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">First son</span>
+      <span>Hom</span><span lang="zh-Hant">興能</span>
+    </button><button class="relative offshoot" data-g="29" data-son="2" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">Second son</span>
+      <span>Tom</span><span lang="zh-Hant">二房</span>
+    </button><button class="relative offshoot" data-g="29" data-son="3" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">Third son</span>
+      <span>Third branch</span><span lang="zh-Hant">三房</span>
+    </button><button class="relative offshoot" data-g="29" data-son="4" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">Fourth son</span>
+      <span>Tom Wong</span><span lang="zh-Hant">喬松</span>
+    </button><button class="relative offshoot" data-g="29" data-son="5" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">Fifth son</span>
+      <span>Fifth branch</span><span lang="zh-Hant">五房</span>
+    </button><button class="relative offshoot" data-g="29" data-son="6" aria-haspopup="dialog" aria-controls="family-dialog">
+
+      <span class="rank">Sixth son</span>
+      <span>George Tam</span><span lang="zh-Hant">六房</span>
+    </button></div>
+  </div>
+      </div>
+      <div class="map-rail" aria-hidden="true"><div class="tree-map"><button type="button" tabindex="-1" data-to="1" title="Generation 1 · Youqian" aria-label="Generation 1 · Youqian">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>1</span>
+    </button><button type="button" tabindex="-1" data-to="2" title="Generation 2 · Han" aria-label="Generation 2 · Han">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>2</span>
+    </button><button type="button" tabindex="-1" data-to="3" title="Generation 3 · Bocang" aria-label="Generation 3 · Bocang">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>3</span>
+    </button><button type="button" tabindex="-1" data-to="4" title="Generation 4 · Chao'an" aria-label="Generation 4 · Chao'an">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -30 0"/><circle cx="-30" r="2.4"/><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path d="M0 -12 Q0 -5 30 0"/><circle cx="30" r="2.4"/><path d="M0 -12 Q0 -5 40 0"/><circle cx="40" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>4</span>
+    </button><button type="button" tabindex="-1" data-to="5" title="Generation 5 · Da" aria-label="Generation 5 · Da">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>5</span>
+    </button><button type="button" tabindex="-1" data-to="6" title="Generation 6 · Jun" aria-label="Generation 6 · Jun">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>6</span>
+    </button><button type="button" tabindex="-1" data-to="7" title="Generation 7 · Yaochen" aria-label="Generation 7 · Yaochen">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>7</span>
+    </button><button type="button" tabindex="-1" data-to="8" title="Generation 8 · Sicong" aria-label="Generation 8 · Sicong">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>8</span>
+    </button><button type="button" tabindex="-1" data-to="9" title="Generation 9 · Youlong" aria-label="Generation 9 · Youlong">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>9</span>
+    </button><button type="button" tabindex="-1" data-to="10" title="Generation 10 · Zhenshou" aria-label="Generation 10 · Zhenshou">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>10</span>
+    </button><button type="button" tabindex="-1" data-to="11" title="Generation 11 · Kanghui" aria-label="Generation 11 · Kanghui">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>11</span>
+    </button><button type="button" tabindex="-1" data-to="12" title="Generation 12 · Youren" aria-label="Generation 12 · Youren">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>12</span>
+    </button><button type="button" tabindex="-1" data-to="13" title="Generation 13 · Zongyu" aria-label="Generation 13 · Zongyu">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>13</span>
+    </button><button type="button" tabindex="-1" data-to="14" title="Generation 14 · Yanjie" aria-label="Generation 14 · Yanjie">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>14</span>
+    </button><button type="button" tabindex="-1" data-to="15" title="Generation 15 · Lun" aria-label="Generation 15 · Lun">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>15</span>
+    </button><button type="button" tabindex="-1" data-to="16" title="Generation 16 · Songrun" aria-label="Generation 16 · Songrun">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>16</span>
+    </button><button type="button" tabindex="-1" data-to="17" title="Generation 17 · Jing'an" aria-label="Generation 17 · Jing'an">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>17</span>
+    </button><button type="button" tabindex="-1" data-to="18" title="Generation 18 · Chaojue" aria-label="Generation 18 · Chaojue">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>18</span>
+    </button><button type="button" tabindex="-1" data-to="19" title="Generation 19 · Renbiao" aria-label="Generation 19 · Renbiao">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>19</span>
+    </button><button type="button" tabindex="-1" data-to="20" title="Generation 20 · Rujian" aria-label="Generation 20 · Rujian">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>20</span>
+    </button><button type="button" tabindex="-1" data-to="21" title="Generation 21 · Yinxiu" aria-label="Generation 21 · Yinxiu">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>21</span>
+    </button><button type="button" tabindex="-1" data-to="22" title="Generation 22 · Mengcai" aria-label="Generation 22 · Mengcai">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>22</span>
+    </button><button type="button" tabindex="-1" data-to="23" title="Generation 23 · Mingke" aria-label="Generation 23 · Mingke">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>23</span>
+    </button><button type="button" tabindex="-1" data-to="24" title="Generation 24 · Dayi" aria-label="Generation 24 · Dayi">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>24</span>
+    </button><button type="button" tabindex="-1" data-to="25" title="Generation 25 · Lechang" aria-label="Generation 25 · Lechang">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>25</span>
+    </button><button type="button" tabindex="-1" data-to="26" title="Generation 26 · Tangchuan" aria-label="Generation 26 · Tangchuan">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>26</span>
+    </button><button type="button" tabindex="-1" data-to="27" title="Generation 27 · Qifang" aria-label="Generation 27 · Qifang">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>27</span>
+    </button><button type="button" tabindex="-1" data-to="28" title="Generation 28 · Jixian" aria-label="Generation 28 · Jixian">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>28</span>
+    </button><button type="button" tabindex="-1" data-to="29" title="Generation 29 · Tam Pok Choi" aria-label="Generation 29 · Tam Pok Choi">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/></svg>
+      <span>29</span>
+    </button><button type="button" tabindex="-1" data-to="30" title="Generation 30 · Six branches" aria-label="Generation 30 · Six branches">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true"><path d="M0 -12 Q0 -5 -30 0"/><circle cx="-30" r="2.4"/><path d="M0 -12 Q0 -5 -20 0"/><circle cx="-20" r="2.4"/><path d="M0 -12 Q0 -5 -10 0"/><circle cx="-10" r="2.4"/><path d="M0 -12 Q0 -5 10 0"/><circle cx="10" r="2.4"/><path d="M0 -12 Q0 -5 20 0"/><circle cx="20" r="2.4"/><path d="M0 -12 Q0 -5 30 0"/><circle cx="30" r="2.4"/></svg>
+      <span>30</span>
+    </button></div></div>
+    </div>
+
+    <dialog id="family-dialog" aria-label="Family record">
+      <div class="timeline-bar">
+        <div class="gen-picker">
+          <button id="prev" aria-label="Previous generation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          <select id="jump" aria-label="Choose a generation">
+            <option value="1" >Gen. 1 · Youqian</option><option value="2" >Gen. 2 · Han</option><option value="3" >Gen. 3 · Bocang</option><option value="4" >Gen. 4 · Chao'an</option><option value="5" >Gen. 5 · Da</option><option value="6" >Gen. 6 · Jun</option><option value="7" >Gen. 7 · Yaochen</option><option value="8" >Gen. 8 · Sicong</option><option value="9" >Gen. 9 · Youlong</option><option value="10" >Gen. 10 · Zhenshou</option><option value="11" >Gen. 11 · Kanghui</option><option value="12" >Gen. 12 · Youren</option><option value="13" >Gen. 13 · Zongyu</option><option value="14" >Gen. 14 · Yanjie</option><option value="15" >Gen. 15 · Lun</option><option value="16" >Gen. 16 · Songrun</option><option value="17" >Gen. 17 · Jing'an</option><option value="18" >Gen. 18 · Chaojue</option><option value="19" >Gen. 19 · Renbiao</option><option value="20" >Gen. 20 · Rujian</option><option value="21" >Gen. 21 · Yinxiu</option><option value="22" >Gen. 22 · Mengcai</option><option value="23" >Gen. 23 · Mingke</option><option value="24" >Gen. 24 · Dayi</option><option value="25" >Gen. 25 · Lechang</option><option value="26" >Gen. 26 · Tangchuan</option><option value="27" >Gen. 27 · Qifang</option><option value="28" >Gen. 28 · Jixian</option><option value="29" selected>Gen. 29 · Tam Pok Choi</option>
+          </select>
+          <button id="next" aria-label="Next generation" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <button class="close" id="family-close" aria-label="Back to the full tree" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
     <div class="grove">
       <div class="painting" role="group" aria-label="Father and sons">
         <picture><source media="(max-width: 700px)" srcset="assets/tree-mobile.webp"><img src="assets/tree.webp" alt="" width="1774" height="887" loading="lazy"></picture>
@@ -1159,9 +1844,11 @@
         <div class="kin-actions">
           <button id="follow" hidden>Follow <span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
           <button id="six"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4"/></svg>Six branches</button>
+          <a id="family-language" href="zh.html" lang="zh-Hant"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20"/></svg>中文</a>
         </div>
       </div>
     </div>
+    </dialog>
     </div>
   </section>
   <section id="poem">

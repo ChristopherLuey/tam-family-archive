@@ -107,17 +107,93 @@ export function familyTree(zh, heading, icon) {
     record:`<div data-person="${g}" ${g===29?'':'hidden'}>${front}${bios}</div>`}
   })
 
+  // Each son appears once in the overview. The direct successor opens his
+  // own household. The other sons open the record in their father's household.
+  const last=lineage.length+1
+  const label=g=>g===last?t('Six branches','六房分支'):name(g)
+  const short=g=>t(`Gen. ${g}`,`第 ${g} 世`)
+  function node(g,son,first,second,rank=''){
+    return `<button class="relative ${son?'offshoot':'direct'}" data-g="${g}" data-son="${son}" aria-haspopup="dialog" aria-controls="family-dialog">
+      ${!son?`<span class="mobile-generation">${short(g)}</span>`:''}
+      ${rank?`<span class="rank">${rank}</span>`:''}
+      <span>${first}</span><span lang="${t('zh-Hant','en')}">${second}</span>
+    </button>`
+  }
+  const counts=[]
+  const rows=lineage.map(([cn],i)=>{
+    const g=i+1
+    const siblings=[]
+    if(i)lineage[i-1][3].forEach(([z,e],index)=>{
+      if(z!==cn)siblings.push(node(i,index+1,t(e,z),t(z,e)))
+    })
+    counts.push(siblings.length)
+    const split=Math.floor((siblings.length+g%2)/2)
+    return `<div class="line-row" data-row="${g}" role="group" aria-label="${generation(g)}">
+      <span class="line-index" aria-hidden="true">${short(g)}</span>
+      ${node(g,0,name(g),nameAt(g,!zh))}
+      <div class="offshoots">
+        <div class="wing west">${siblings.slice(0,split).join('')}</div>
+        <div class="wing east">${siblings.slice(split).join('')}</div>
+      </div>
+    </div>`
+  })
+  rows.push(`<div class="line-row terminal" data-row="${last}" role="group" aria-label="${generation(last)} · ${label(last)}">
+    <span class="line-index" aria-hidden="true">${short(last)}</span>
+    <div class="six-sons">${branches.map(([e,z],i)=>node(lineage.length,i+1,t(e,z),t(z,e),sonTitle(i))).join('')}</div>
+  </div>`)
+  counts.push(branches.length)
+
+  // The small index uses the same sibling counts and positions as the chart.
+  const index=counts.map((count,i)=>{
+    const g=i+1
+    const split=Math.floor((count+g%2)/2)
+    const dots=Array.from({length:count},(_,j)=>{
+      const x=(j<split?j-split:j-split+1)*10
+      return `<path d="M0 -12 Q0 -5 ${x} 0"/><circle cx="${x}" r="2.4"/>`
+    }).join('')
+    const title=generation(g)+' · '+label(g)
+    return `<button type="button" tabindex="-1" data-to="${g}" title="${title}" aria-label="${title}">
+      <svg viewBox="-45 -8 90 16" aria-hidden="true">${dots}${g<last?`<path class="axis" d="M0 0v16"/><circle class="bud" r="3.6"/>`:''}</svg>
+      <span>${g}</span>
+    </button>`
+  }).join('')
+
   return `<div class="section-head">
       ${heading}
-      <div class="gen-picker">
-        <button id="prev" aria-label="${t('Previous generation','上一代')}">${icon('arrow')}</button>
-        <select id="jump" aria-label="${t('Choose a generation','選擇世代')}">
-          ${lineage.map((row,i)=>`<option value="${i+1}" ${i===28?'selected':''}>${generation(i+1)} · ${name(i+1)}</option>`).join('')}
-        </select>
-        <button id="next" aria-label="${t('Next generation','下一代')}" disabled>${icon('arrow')}</button>
-      </div>
+      <div class="line-key"><span>${t('Direct line','本支世系')}</span><span>${t('Other sons','其他兒子')}</span></div>
     </div>
-    <p class="intro">${t('Select a name to read its record. Start at the roots to trace the family back through 29 generations.','點選樹上的名字查看族譜記錄，沿著樹根上溯廣東譚氏二十九代世系。')}</p>
+    <p class="intro">${t('Follow the green line from Youqian to Tam Pok Choi and his six sons. Select any name to see the family.','沿著綠線從有虔公往下看，一路可見璞才公與他的六個兒子。點選名字，查看這一家的族譜記錄。')}</p>
+    <div class="tree-nav">
+      <button class="end-jump" data-to="1">${icon('up')}${t('First generation','第一世')}</button>
+      <div class="gen-picker">
+        <button id="tree-prev" aria-label="${t('Go up one generation','往上一代')}">${icon('up')}</button>
+        <select id="tree-jump" aria-label="${t('Jump to a generation','跳至指定世代')}">
+          ${rows.map((_,i)=>`<option value="${i+1}">${short(i+1)} · ${label(i+1)}</option>`).join('')}
+        </select>
+        <button id="tree-next" aria-label="${t('Go down one generation','往下一代')}">${icon('down')}</button>
+      </div>
+      <button class="end-jump" data-to="${last}">${t('Six branches','六房分支')}${icon('down')}</button>
+    </div>
+    <div class="chart">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="lineage">
+        <svg class="links" aria-hidden="true"></svg>
+        ${rows.join('')}
+      </div>
+      <div class="map-rail" aria-hidden="true"><div class="tree-map">${index}</div></div>
+    </div>
+
+    <dialog id="family-dialog" aria-label="${t('Family record','家庭記錄')}">
+      <div class="timeline-bar">
+        <div class="gen-picker">
+          <button id="prev" aria-label="${t('Previous generation','上一代')}">${icon('arrow')}</button>
+          <select id="jump" aria-label="${t('Choose a generation','選擇世代')}">
+            ${lineage.map((row,i)=>`<option value="${i+1}" ${i===28?'selected':''}>${short(i+1)} · ${name(i+1)}</option>`).join('')}
+          </select>
+          <button id="next" aria-label="${t('Next generation','下一代')}" disabled>${icon('arrow')}</button>
+        </div>
+        <button class="close" id="family-close" aria-label="${t('Back to the full tree','返回世系全圖')}" autofocus>${icon('close')}</button>
+      </div>
     <div class="grove">
       <div class="painting" role="group" aria-label="${t('Father and sons','父子世系')}">
         <picture><source media="(max-width: 700px)" srcset="assets/tree-mobile.webp"><img src="assets/tree.webp" alt="" width="1774" height="887" loading="lazy"></picture>
@@ -129,7 +205,9 @@ export function familyTree(zh, heading, icon) {
         <div class="kin-actions">
           <button id="follow" hidden>${t('Follow','下溯至')} <span></span>${icon('arrow')}</button>
           <button id="six">${icon('tree')}${t('Six branches','六房分支')}</button>
+          <a id="family-language" href="${t('zh.html','index.html')}" lang="${t('zh-Hant','en')}">${icon('earth')}${t('中文','English')}</a>
         </div>
       </div>
-    </div>`
+    </div>
+    </dialog>`
 }

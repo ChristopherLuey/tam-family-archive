@@ -74,9 +74,9 @@ function page(zh) {
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="tree.css">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="tree.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">${t('Skip to content','跳至正文')}</a>
